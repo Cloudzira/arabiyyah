@@ -92,11 +92,11 @@ const save=()=>{try{localStorage.setItem('arabiyyah',JSON.stringify(S))}catch(e)
 const $=document.getElementById('app'),sh=a=>[...a].sort(()=>Math.random()-.5);
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 window.say=say;
-const top=(extra='')=>`<div class="top"><span class="logo">عَرَبِيَّة</span><span><span class="pill">🔥 ${S.streak}</span> <span class="pill">⭐ ${S.xp}</span>${DP?'<button class="pill" onclick="DP.prompt()">⬇️ Pasang</button>':''}</span></div>`;
+const tp=(extra='')=>`<div class="top"><span class="logo">عَرَبِيَّة</span><span><span class="pill">🔥 ${S.streak}</span> <span class="pill">⭐ ${S.xp}</span>${DP?'<button class="pill" onclick="DP.prompt()">⬇️ Pasang</button>':''}</span></div>`;
 // ===== HOME =====
 function home(){
   const done=Object.keys(S.stars).length,pct=Math.round(done/U.length*100);
-  let h=top()+`<div class="hero"><p class="ar" style="text-align:right">أَهْلًا وَسَهْلًا</p><p><b>Ahlan wa sahlan!</b> Belajar bahasa Arab langkah demi langkah, dari huruf sampai kalimat.</p><div class="bar"><i style="width:${pct}%"></i></div><p style="font-size:12px">${done} dari ${U.length} pelajaran selesai</p></div>`;
+  let h=tp()+`<div class="hero"><p class="ar" style="text-align:right">أَهْلًا وَسَهْلًا</p><p><b>Ahlan wa sahlan!</b> Belajar bahasa Arab langkah demi langkah, dari huruf sampai kalimat.</p><div class="bar"><i style="width:${pct}%"></i></div><p style="font-size:12px">${done} dari ${U.length} pelajaran selesai</p></div>`;
   let idx=0;
   LV.forEach(l=>{h+=`<h2>${l.e} ${l.n}</h2>`;l.u.forEach(()=>{const i=idx++,u=U[i],lock=i>0&&!S.stars[i-1],s=S.stars[i]||0;
     h+=`<button class="unit" ${lock?'disabled':''} onclick="learn(${i})"><span class="ic">${lock?'🔒':u.e}</span><span><b>${i+1}. ${u.t}</b><small>${u.it.length} materi</small></span><span class="st">${s?'⭐'.repeat(s):''}</span></button>`})});
@@ -104,7 +104,7 @@ function home(){
 }
 // ===== LEARN =====
 function learn(i){const u=U[i];
-  $.innerHTML=top()+`<button class="btn g" onclick="home()" style="margin-bottom:14px">← Kembali</button><h2 style="margin-top:0">${u.lv} · ${u.t}</h2><div class="tip">💡 ${u.tip}</div><div class="grid">${u.it.map(x=>`<div class="fc"><div class="ar">${x.a}</div><b>${x.i}</b><small>${x.r}</small><button class="spk" onclick="say('${x.a.replace(/'/g,'')}')">🔊</button></div>`).join('')}</div><button class="btn" onclick="start(${i})">Mulai Kuis 🎮</button>`;
+  $.innerHTML=tp()+`<button class="btn g" onclick="home()" style="margin-bottom:14px">← Kembali</button><h2 style="margin-top:0">${u.lv} · ${u.t}</h2><div class="tip">💡 ${u.tip}</div><div class="grid">${u.it.map(x=>`<div class="fc"><div class="ar">${x.a}</div><b>${x.i}</b><small>${x.r}</small><button class="spk" onclick="say('${x.a.replace(/'/g,'')}')">🔊</button></div>`).join('')}</div><button class="btn" onclick="start(${i})">Mulai Kuis 🎮</button>`;
 }
 // ===== QUIZ =====
 let Q;
@@ -148,7 +148,7 @@ function end(win){
   if(win){S.stars[Q.i]=Math.max(S.stars[Q.i]||0,s);S.xp+=xp;
     const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}save()}
   const nxt=win&&Q.i+1<U.length;
-  $.innerHTML=top()+`<div class="center"><div class="big">${win?'🎉':'💔'}</div><h2 style="font-size:24px;color:var(--tx);text-transform:none">${win?'Pelajaran selesai!':'Nyawa habis'}</h2><p>${win?`${'⭐'.repeat(s)} · +${xp} XP`:'Tenang, ulangi materinya dulu lalu coba lagi.'}</p><br>${nxt?`<button class="btn" onclick="learn(${Q.i+1})">Pelajaran berikutnya →</button><br>`:''}<button class="btn g" onclick="${win?'home()':`learn(${Q.i})`}">${win?'Kembali ke peta':'Pelajari lagi'}</button></div>`;
+  $.innerHTML=tp()+`<div class="center"><div class="big">${win?'🎉':'💔'}</div><h2 style="font-size:24px;color:var(--tx);text-transform:none">${win?'Pelajaran selesai!':'Nyawa habis'}</h2><p>${win?`${'⭐'.repeat(s)} · +${xp} XP`:'Tenang, ulangi materinya dulu lalu coba lagi.'}</p><br>${nxt?`<button class="btn" onclick="learn(${Q.i+1})">Pelajaran berikutnya →</button><br>`:''}<button class="btn g" onclick="${win?'home()':`learn(${Q.i})`}">${win?'Kembali ke peta':'Pelajari lagi'}</button></div>`;
 }
 home();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
