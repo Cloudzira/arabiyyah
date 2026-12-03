@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Arabiyyah – Belajar Bahasa Arab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ff;--card:#fff;--tx:#1e1b4b;--mu:#6b7280;--pr:#6d28d9;--pr2:#8b5cf6;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--bd:#e5e7eb;--gold:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c24;--card:#1b1740;--tx:#ede9fe;--mu:#a5a3c4;--pr:#a78bfa;--pr2:#7c3aed;--okb:#12351f;--nob:#3b1620;--bd:#2d2866}}
+:root[data-theme="dark"]{--bg:#0f0c24;--card:#1b1740;--tx:#ede9fe;--mu:#a5a3c4;--pr:#a78bfa;--pr2:#7c3aed;--okb:#12351f;--nob:#3b1620;--bd:#2d2866}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px 'Plus Jakarta Sans',system-ui,sans-serif}
+.ar{font-family:'Amiri','Noto Naskh Arabic',serif;direction:rtl;line-height:1.5}
+#app{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-weight:800;font-size:20px;color:var(--pr)}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;border-radius:20px;padding:18px;margin-bottom:18px}
+.hero .ar{font-size:34px;margin:0}.hero p{margin:4px 0 0;opacity:.9;font-size:14px}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#fde68a;border-radius:9px}
+h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.unit{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:var(--tx);font:inherit}
+.unit:disabled{opacity:.5;cursor:not-allowed}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:24px;flex:none}
+.unit b{display:block}.unit small{color:var(--mu)}.st{margin-left:auto;font-size:16px;white-space:nowrap}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:800 16px inherit;font-family:inherit;background:var(--pr2);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn.g{background:var(--card);color:var(--pr);border:1px solid var(--bd);box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.fc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}
+.fc .ar{font-size:30px}.fc small{display:block;color:var(--mu)}
+.tip{background:var(--card);border-left:4px solid var(--gold);border-radius:12px;padding:12px;font-size:14px}
+.spk{background:none;border:0;font-size:18px;cursor:pointer}
+.q{text-align:center;margin:26px 0}.q .ar{font-size:54px}.q .t{font-size:24px;font-weight:800}.q small{color:var(--mu)}
+.opt{display:block;width:100%;margin-bottom:10px;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:600 17px inherit;font-family:inherit;cursor:pointer}
+.opt.ar{font-family:'Amiri',serif;font-size:28px;line-height:1.3}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.fb{position:sticky;bottom:0;margin-top:14px;padding:14px;border-radius:14px}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}.fb p{margin:0 0 10px;font-weight:700}
+.prog{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;flex:1}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.center{text-align:center;padding-top:30px}.big{font-size:64px}
+.chip{font-size:26px;font-family:'Amiri',serif;padding:8px 14px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.ans{min-height:64px;border:2px dashed var(--bd);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mg .opt{padding:10px;font-size:18px}.mg .opt.ar{font-size:26px}
+.opt.sel{border-color:var(--pr2);background:var(--bg)}.btn:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===== DATA: "arab|arti|(transliterasi)" =====
+const LV=[
+{n:"Pemula",e:"🌱",u:[
+["Hijaiyah 1","🔤","Huruf Arab ditulis dari kanan ke kiri. Alif (ا) tidak pernah bersambung ke huruf sesudahnya.","ا|Alif (a)|;ب|Ba (b)|;ت|Ta (t)|;ث|Tsa (ts)|;ج|Jim (j)|;ح|Ha (h ringan)|;خ|Kho (kh)|"],
+["Hijaiyah 2","🔡","Hati-hati: ز (Zay) dan ذ (Dzal) mirip, bedanya Dzal diucapkan dengan lidah di antara gigi.","د|Dal (d)|;ذ|Dzal (dz)|;ر|Ra (r)|;ز|Zay (z)|;س|Sin (s)|;ش|Syin (sy)|;ص|Shad (sh tebal)|"],
+["Hijaiyah 3","🅰️","Huruf tebal (ض ط ظ) diucapkan dengan pangkal lidah terangkat. ع (‘Ain) keluar dari tenggorokan.","ض|Dhad (dh tebal)|;ط|Tha (th tebal)|;ظ|Zha (zh tebal)|;ع|‘Ain (‘)|;غ|Ghain (gh)|;ف|Fa (f)|;ق|Qaf (q)|"],
+["Hijaiyah 4","✨","Huruf و dan ي bisa jadi huruf panjang (mad) pada kata tertentu.","ك|Kaf (k)|;ل|Lam (l)|;م|Mim (m)|;ن|Nun (n)|;و|Wawu (w)|;ه|Ha (h)|;ي|Ya (y)|"],
+["Harakat","🎯","Fathah = bunyi “a”, kasrah = “i”, dhammah = “u”, sukun = mati, tanwin = tambahan bunyi “n”.","بَ|Ba (fathah)|;بِ|Bi (kasrah)|;بُ|Bu (dhammah)|;بْ|B mati (sukun)|;بً|Ban (tanwin fathah)|;بٍ|Bin (tanwin kasrah)|;بٌ|Bun (tanwin dhammah)|"],
+["Sapaan","👋","Jawaban salam: وَعَلَيْكُمُ السَّلَامُ (wa ‘alaikumussalam).","السَّلَامُ عَلَيْكُمْ|Semoga keselamatan atas kalian|assalamu ‘alaikum;مَرْحَبًا|Halo / selamat datang|marhaban;صَبَاحُ الْخَيْرِ|Selamat pagi|shabahul khair;مَسَاءُ الْخَيْرِ|Selamat sore/malam|masa’ul khair;شُكْرًا|Terima kasih|syukran;عَفْوًا|Sama-sama / maaf|‘afwan;مَعَ السَّلَامَةِ|Selamat tinggal|ma‘as salamah"],
+["Perkenalan","🙋","Arab membedakan “kamu” laki-laki (أَنْتَ) dan perempuan (أَنْتِ).","أَنَا|Saya|ana;أَنْتَ|Kamu (laki-laki)|anta;أَنْتِ|Kamu (perempuan)|anti;هُوَ|Dia (laki-laki)|huwa;هِيَ|Dia (perempuan)|hiya;نَحْنُ|Kami / kita|nahnu;اِسْمِي|Namaku|ismi"],
+["Angka 1–10","🔢","Angka Arab dibaca: ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠.","وَاحِد|Satu (1)|wahid;اِثْنَان|Dua (2)|itsnan;ثَلَاثَة|Tiga (3)|tsalatsah;أَرْبَعَة|Empat (4)|arba‘ah;خَمْسَة|Lima (5)|khamsah;سِتَّة|Enam (6)|sittah;سَبْعَة|Tujuh (7)|sab‘ah;ثَمَانِيَة|Delapan (8)|tsamaniyah;تِسْعَة|Sembilan (9)|tis‘ah;عَشَرَة|Sepuluh (10)|‘asyarah"]]},
+{n:"Menengah",e:"🌿",u:[
+["Keluarga","👨‍👩‍👧","Kata “ibu” dan “saudari” berakhiran ة/ت karena muannats (perempuan).","أَب|Ayah|ab;أُمّ|Ibu|umm;أَخ|Saudara laki-laki|akh;أُخْت|Saudara perempuan|ukht;جَدّ|Kakek|jadd;جَدَّة|Nenek|jaddah;اِبْن|Anak laki-laki|ibn;بِنْت|Anak perempuan|bint"],
+["Benda Sekitar","🏠","Tambahkan ال di depan kata untuk bermakna “si/itu”: كِتَاب → الْكِتَاب.","كِتَاب|Buku|kitab;قَلَم|Pena|qalam;بَيْت|Rumah|bait;مَدْرَسَة|Sekolah|madrasah;بَاب|Pintu|bab;مَاء|Air|ma’;طَعَام|Makanan|tha‘am;سَيَّارَة|Mobil|sayyarah"],
+["Kata Tanya","❓","Kata tanya biasanya diletakkan di awal kalimat.","مَنْ|Siapa|man;مَا|Apa|ma;أَيْنَ|Di mana|aina;مَتَى|Kapan|mata;كَيْفَ|Bagaimana|kaifa;لِمَاذَا|Mengapa|limadza;كَمْ|Berapa|kam"],
+["Kata Kerja Lampau","⏪","Fi’il madhi: bentuk dasar (dia laki-laki) berakhiran fathah.","كَتَبَ|Dia menulis|kataba;قَرَأَ|Dia membaca|qara’a;ذَهَبَ|Dia pergi|dzahaba;أَكَلَ|Dia makan|akala;شَرِبَ|Dia minum|syariba;فَتَحَ|Dia membuka|fataha;جَلَسَ|Dia duduk|jalasa"]]},
+{n:"Mahir",e:"🌳",u:[
+["Huruf Jar","🧭","Isim setelah huruf jar harus berharakat kasrah (majrur): فِي الْبَيْتِ.","فِي|Di dalam|fi;مِنْ|Dari|min;إِلَى|Ke|ila;عَلَى|Di atas / atas|‘ala;عَنْ|Tentang / dari|‘an;بِ|Dengan / di|bi;لِ|Untuk / milik|li"],
+["Sifat & Lawan Kata","⚖️","Sifat mengikuti jenis kata yang disifati (laki-laki/perempuan).","كَبِير|Besar|kabir;صَغِير|Kecil|shaghir;جَدِيد|Baru|jadid;قَدِيم|Lama|qadim;جَمِيل|Indah|jamil;طَوِيل|Panjang / tinggi|thawil;قَصِير|Pendek|qashir"],
+["Fi’il Mudhari’","⏩","Awalan: ي (dia lk), ت (kamu/dia pr), أ (aku), ن (kami).","يَكْتُبُ|Dia (lk) menulis|yaktubu;يَذْهَبُ|Dia (lk) pergi|yadzhabu;يَقْرَأُ|Dia (lk) membaca|yaqra’u;أَكْتُبُ|Aku menulis|aktubu;نَكْتُبُ|Kami menulis|naktubu;تَدْرُسُ|Kamu belajar|tadrusu"],
+["Kalimat Lengkap","📖","Kalimat nominal: mubtada’ + khabar, tanpa kata “adalah”.","الْوَلَدُ فِي الْبَيْتِ|Anak laki-laki ada di rumah|;هٰذَا كِتَابٌ|Ini sebuah buku|;ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ|Ahmad pergi ke sekolah|;أَنَا أُحِبُّ الْقِرَاءَةَ|Saya suka membaca|;أَيْنَ الْمَسْجِدُ؟|Di mana masjid?|;هِيَ مُعَلِّمَةٌ|Dia (pr) seorang guru|"]]}];
+const A=(l,...u)=>LV[l].u.push(...u);
+A(0,["Warna","🎨","Warna dasar berpola أَفْعَل untuk laki-laki; perempuan berubah, misal أَحْمَر → حَمْرَاء.","أَحْمَر|Merah|ahmar;أَزْرَق|Biru|azraq;أَخْضَر|Hijau|akhdhar;أَصْفَر|Kuning|ashfar;أَبْيَض|Putih|abyadh;أَسْوَد|Hitam|aswad;بُرْتُقَالِيّ|Oranye|burtuqali"],
+["Anggota Tubuh","🖐️","Anggota tubuh berpasangan memakai bentuk dual, misalnya عَيْنَان = dua mata.","رَأْس|Kepala|ra’s;عَيْن|Mata|‘ain;أُذُن|Telinga|udzun;أَنْف|Hidung|anf;فَم|Mulut|fam;يَد|Tangan|yad;رِجْل|Kaki|rijl"],
+["Makanan & Minuman","🍎","Untuk meminta sesuatu: أُرِيدُ … (aku ingin …).","خُبْز|Roti|khubz;لَحْم|Daging|lahm;سَمَك|Ikan|samak;تُفَّاح|Apel|tuffah;حَلِيب|Susu|halib;شَاي|Teh|syay;قَهْوَة|Kopi|qahwah"],
+["Kata Penunjuk","👉","Kata penunjuk menyesuaikan jenis: laki-laki (هٰذَا) dan perempuan (هٰذِهِ).","هٰذَا|Ini (laki-laki)|hadza;هٰذِهِ|Ini (perempuan)|hadzihi;ذٰلِكَ|Itu (laki-laki)|dzalika;تِلْكَ|Itu (perempuan)|tilka;هُنَا|Di sini|huna;هُنَاكَ|Di sana|hunaka"]);
+A(1,["Hari dalam Sepekan","📅","Pekan Arab dimulai dari hari Ahad. Jumat disebut الْجُمُعَة (hari berkumpul).","الْأَحَد|Ahad (Minggu)|al-ahad;الِاثْنَيْن|Senin|al-itsnain;الثُّلَاثَاء|Selasa|ats-tsulatsa’;الْأَرْبِعَاء|Rabu|al-arbi‘a’;الْخَمِيس|Kamis|al-khamis;الْجُمُعَة|Jumat|al-jumu‘ah;السَّبْت|Sabtu|as-sabt"],
+["Hewan","🐪","Banyak hewan berakhiran ة (muannats), seperti بَقَرَة (sapi).","قِطَّة|Kucing|qitthah;كَلْب|Anjing|kalb;حِصَان|Kuda|hishan;عُصْفُور|Burung|‘ushfur;بَقَرَة|Sapi|baqarah;جَمَل|Unta|jamal;فِيل|Gajah|fil"],
+["Profesi","👩‍🏫","Profesi perempuan umumnya ditambah ة: مُعَلِّم → مُعَلِّمَة.","مُعَلِّم|Guru|mu‘allim;طَبِيب|Dokter|thabib;طَالِب|Pelajar|thalib;مُهَنْدِس|Insinyur|muhandis;تَاجِر|Pedagang|tajir;فَلَّاح|Petani|fallah;شُرْطِيّ|Polisi|syurthi"],
+["Tempat","🕌","Kata مَ di awal sering menunjukkan tempat: مَسْجِد, مَكْتَبَة, مَطْعَم.","مَسْجِد|Masjid|masjid;سُوق|Pasar|suq;مُسْتَشْفَى|Rumah sakit|mustasyfa;مَكْتَبَة|Perpustakaan|maktabah;حَدِيقَة|Taman|hadiqah;مَطْعَم|Restoran|math‘am;مَطَار|Bandara|mathar"]);
+A(2,["Kata Perintah","📢","Fi’il amr dipakai untuk memerintah. Ada bentuk untuk laki-laki dan perempuan.","اُكْتُبْ|Tulislah!|uktub;اِقْرَأْ|Bacalah!|iqra’;اِجْلِسْ|Duduklah!|ijlis;اُنْظُرْ|Lihatlah!|undzur;اِسْمَعْ|Dengarlah!|isma‘;تَعَالَ|Kemarilah!|ta‘ala;اِذْهَبْ|Pergilah!|idzhab"],
+["Kata Sambung","🔗","وَ ditulis menyambung dengan kata sesudahnya: وَكِتَابٌ (dan sebuah buku).","وَ|Dan|wa;ثُمَّ|Kemudian|tsumma;لٰكِنْ|Tetapi|lakin;لِأَنَّ|Karena|li’anna;إِذَا|Jika / apabila|idza;أَوْ|Atau|aw;هَلْ|Apakah|hal"],
+["Ungkapan Sehari-hari","💬","Ungkapan siap pakai: hafalkan sebagai satu kesatuan.","كَيْفَ حَالُكَ؟|Apa kabarmu?|;الْحَمْدُ لِلّٰهِ|Alhamdulillah (segala puji bagi Allah)|;مَا اسْمُكَ؟|Siapa namamu?|;مِنْ أَيْنَ أَنْتَ؟|Kamu berasal dari mana?|;مِنْ فَضْلِكَ|Tolong / permisi|;بِكَمْ هٰذَا؟|Berapa harga ini?|;لَا أَفْهَمُ|Saya tidak mengerti|"],
+["Latihan Susun Kalimat","🧩","Susun kata demi kata. Urutan umum: fi’il, fa’il, lalu pelengkap.","هٰذَا بَيْتٌ كَبِيرٌ|Ini rumah yang besar|;أَنَا طَالِبٌ جَدِيدٌ|Saya murid baru|;الْمُعَلِّمُ فِي الْمَدْرَسَةِ|Guru ada di sekolah|;ذَهَبَ الْوَلَدُ إِلَى السُّوقِ|Anak itu pergi ke pasar|;أَكَلَ أَحْمَدُ الْخُبْزَ|Ahmad makan roti|;يَشْرَبُ الطِّفْلُ الْحَلِيبَ|Anak kecil itu minum susu|"]);
+let DP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(document.querySelector('.hero'))home()});
+const U=[];LV.forEach(l=>l.u.forEach(u=>U.push({lv:l.n,t:u[0],e:u[1],tip:u[2],it:u[3].split(';').map(x=>{const p=x.split('|');return{a:p[0],i:p[1],r:p[2]||''}})})));
+// ===== STATE =====
+let S={xp:0,streak:0,last:"",stars:{}};
+try{const s=localStorage.getItem('arabiyyah');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem('arabiyyah',JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+window.say=say;
+const top=(extra='')=>`<div class="top"><span class="logo">عَرَبِيَّة</span><span><span class="pill">🔥 ${S.streak}</span> <span class="pill">⭐ ${S.xp}</span>${DP?'<button class="pill" onclick="DP.prompt()">⬇️ Pasang</button>':''}</span></div>`;
+// ===== HOME =====
+function home(){
+  const done=Object.keys(S.stars).length,pct=Math.round(done/U.length*100);
+  let h=top()+`<div class="hero"><p class="ar" style="text-align:right">أَهْلًا وَسَهْلًا</p><p><b>Ahlan wa sahlan!</b> Belajar bahasa Arab langkah demi langkah, dari huruf sampai kalimat.</p><div class="bar"><i style="width:${pct}%"></i></div><p style="font-size:12px">${done} dari ${U.length} pelajaran selesai</p></div>`;
+  let idx=0;
+  LV.forEach(l=>{h+=`<h2>${l.e} ${l.n}</h2>`;l.u.forEach(()=>{const i=idx++,u=U[i],lock=i>0&&!S.stars[i-1],s=S.stars[i]||0;
+    h+=`<button class="unit" ${lock?'disabled':''} onclick="learn(${i})"><span class="ic">${lock?'🔒':u.e}</span><span><b>${i+1}. ${u.t}</b><small>${u.it.length} materi</small></span><span class="st">${s?'⭐'.repeat(s):''}</span></button>`})});
+  $.innerHTML=h;
+}
+// ===== LEARN =====
+function learn(i){const u=U[i];
+  $.innerHTML=top()+`<button class="btn g" onclick="home()" style="margin-bottom:14px">← Kembali</button><h2 style="margin-top:0">${u.lv} · ${u.t}</h2><div class="tip">💡 ${u.tip}</div><div class="grid">${u.it.map(x=>`<div class="fc"><div class="ar">${x.a}</div><b>${x.i}</b><small>${x.r}</small><button class="spk" onclick="say('${x.a.replace(/'/g,'')}')">🔊</button></div>`).join('')}</div><button class="btn" onclick="start(${i})">Mulai Kuis 🎮</button>`;
+}
+// ===== QUIZ =====
+let Q;
+const hd=()=>`<div class="top"><button class="pill" onclick="home()">✕</button><div class="prog"><i style="width:${Q.done/Q.n*100}%"></i></div><span class="pill">❤️ ${Q.h}</span></div>`;
+const sp=a=>a.replace(/'/g,'');
+function start(i){const u=U[i],its=sh(u.it).slice(0,8),
+ qs=its.map(x=>({x,t:x.a.split(' ').length>=3&&Math.random()<.6?3:Math.floor(Math.random()*3)})),
+ sm=u.it.filter(x=>x.a.split(' ').length<=2);
+ if(sm.length>=4)qs.splice(Math.min(3,qs.length),0,{m:sh(sm).slice(0,4)});
+ Q={i,h:5,miss:0,ok:0,n:qs.length,queue:qs,done:0,ans:false};ask()}
+function ask(){
+ if(Q.h<=0)return end(false);if(!Q.queue.length)return end(true);
+ const c=Q.c=Q.queue[0];Q.ans=false;
+ if(c.m)return match(c.m);if(c.t===3)return arrange();
+ const u=U[Q.i],pool=[...u.it,...U.flatMap(z=>z.it)],f=Q.f=c.t===1||c.t===2?'a':'i';
+ let o=[c.x[f]];for(const p of sh(pool)){if(o.length>=4)break;if(!o.includes(p[f]))o.push(p[f])}
+ o=sh(o);
+ const q=c.t===0?`<div class="ar">${c.x.a}</div><button class="spk" onclick="say('${sp(c.x.a)}')">🔊</button><br><small>Apa artinya?</small>`:c.t===1?`<div class="t">${c.x.i}</div><small>Pilih tulisan Arabnya</small>`:`<button class="btn" style="width:auto;margin:auto;padding:18px 28px;font-size:30px" onclick="say('${sp(c.x.a)}')">🔊</button><br><small>Menyimak: dengarkan, lalu pilih tulisan yang tepat</small>`;
+ $.innerHTML=hd()+`<div class="q">${q}</div>`+o.map(v=>`<button class="opt ${f==='a'?'ar':''}" data-v="${v.replace(/"/g,'&quot;')}" onclick="pick(this)">${v}</button>`).join('')+'<div id="fb"></div>';
+ if(c.t===2)setTimeout(()=>say(sp(c.x.a)),250)}
+function fbk(r,c){document.getElementById('fb').innerHTML=`<div class="fb ${r?'ok':'no'}"><p>${r?'✅ Benar! Mantap!':'❌ Kurang tepat'}</p><div class="ar" style="font-size:26px;text-align:right">${c.x.a}</div><div style="margin-bottom:10px"><b>${c.x.i}</b> <small>${c.x.r}</small></div><button class="btn" onclick="ask()">Lanjut</button></div>`;say(sp(c.x.a))}
+function fin(r,c){Q.queue.shift();if(r){Q.done++;Q.ok++}else{Q.h--;Q.miss++;Q.queue.push({x:c.x,t:c.t===3?1:(c.t+1)%3})}fbk(r,c)}
+function pick(b){if(Q.ans)return;Q.ans=true;const c=Q.c,r=b.dataset.v===c.x[Q.f];document.querySelectorAll('.opt').forEach(o=>{if(o.dataset.v===c.x[Q.f])o.classList.add('ok')});if(!r)b.classList.add('no');fin(r,c)}
+// susun kalimat
+function arrange(){const w=Q.c.x.a.split(' ');Q.w=w;Q.sel=[];Q.bank=sh(w.map((t,k)=>({t,k})));Q.ans=false;drawA()}
+function drawA(){const c=Q.c,ch=(b,f)=>`<button class="chip" onclick="${f}(${b.k})">${b.t}</button>`;
+ $.innerHTML=hd()+`<div class="q"><div class="t">${c.x.i}</div><small>Susun kalimat Arab yang benar</small></div><div class="ans ar">${Q.sel.map(b=>ch(b,'us')).join('')}</div><div class="bank ar">${Q.bank.filter(b=>!Q.sel.includes(b)).map(b=>ch(b,'sl')).join('')}</div><button class="btn" ${Q.sel.length===Q.w.length?'':'disabled'} onclick="chk()">Periksa</button><div id="fb"></div>`}
+function sl(k){Q.sel.push(Q.bank.find(b=>b.k===k));drawA()}
+function us(k){Q.sel=Q.sel.filter(b=>b.k!==k);drawA()}
+function chk(){if(Q.ans)return;Q.ans=true;const c=Q.c,r=Q.sel.map(b=>b.t).join(' ')===c.x.a;document.querySelector('.btn').style.display='none';document.querySelectorAll('.chip').forEach(x=>x.disabled=true);fin(r,c)}
+// mencocokkan
+function match(m){Q.m=m;Q.mA=sh([0,1,2,3]);Q.mI=sh([0,1,2,3]);Q.mp=null;Q.md=[];drawM()}
+function drawM(){const m=Q.m,d=i=>Q.md.includes(i);
+ $.innerHTML=hd()+`<div class="q"><div class="t">Cocokkan pasangan</div><small>Ketuk tulisan Arab, lalu artinya</small></div><div class="mg"><div>${Q.mA.map(i=>`<button class="opt ar ${d(i)?'ok':''} ${Q.mp===i?'sel':''}" ${d(i)?'disabled':''} onclick="ma(${i})">${m[i].a}</button>`).join('')}</div><div>${Q.mI.map(i=>`<button class="opt ${d(i)?'ok':''}" ${d(i)?'disabled':''} onclick="mi(${i})">${m[i].i}</button>`).join('')}</div></div>`}
+function ma(i){Q.mp=i;say(sp(Q.m[i].a));drawM()}
+function mi(j){if(Q.mp===null)return;if(Q.mp===j)Q.md.push(j);else{Q.h--;Q.miss++}Q.mp=null;
+ if(Q.h<=0)return end(false);
+ if(Q.md.length===4){Q.queue.shift();Q.done++;Q.ok+=2;return ask()}drawM()}
+function end(win){
+  const s=win?(Q.miss===0?3:Q.miss<=2?2:1):0,xp=win?Q.ok*10+s*5:0;
+  if(win){S.stars[Q.i]=Math.max(S.stars[Q.i]||0,s);S.xp+=xp;
+    const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}save()}
+  const nxt=win&&Q.i+1<U.length;
+  $.innerHTML=top()+`<div class="center"><div class="big">${win?'🎉':'💔'}</div><h2 style="font-size:24px;color:var(--tx);text-transform:none">${win?'Pelajaran selesai!':'Nyawa habis'}</h2><p>${win?`${'⭐'.repeat(s)} · +${xp} XP`:'Tenang, ulangi materinya dulu lalu coba lagi.'}</p><br>${nxt?`<button class="btn" onclick="learn(${Q.i+1})">Pelajaran berikutnya →</button><br>`:''}<button class="btn g" onclick="${win?'home()':`learn(${Q.i})`}">${win?'Kembali ke peta':'Pelajari lagi'}</button></div>`;
+}
+home();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
