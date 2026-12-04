@@ -1,0 +1,180 @@
+/* Arabiyyah - aplikasi: status, tampilan, kuis, hadiah, sertifikat */
+const G=['linear-gradient(135deg,#d6f2e4,#8fd0b0)','linear-gradient(135deg,#fdeec8,#f2b987)','linear-gradient(135deg,#f6d9ea,#c9a6e6)','linear-gradient(135deg,#d3e9fb,#9fb0ea)','linear-gradient(135deg,#fbd9d4,#e8a0a0)','linear-gradient(135deg,#e1d9fb,#a99be3)'];
+const REF=`<details class="ref"><summary>📚 Dasar penyusunan materi</summary><p>Urutan tema mengikuti pola buku ajar Arab untuk penutur asing: salam & perkenalan lebih dulu, lalu kata penunjuk, kata tanya, angka, keluarga & benda sekitar, kemudian sifat, kata kerja, dan percakapan.</p><p><b>Rujukan urutan tema:</b> Al-‘Arabiyyah Bayna Yadayk (Al-Fauzan dkk., Arabic for All), unit pertama bertema salam & perkenalan; Alif Baa (Georgetown University Press), unit 1 memuat Greetings and Introductions; ‘Arabiyyat al-Naas (Younes dkk., Routledge), perkenalan dan angka di unit awal; kajian Kemdikbud/Garuda (2020) yang menilai Al-‘Arabiyyah baina Yadaik memenuhi prinsip seleksi dan gradasi materi.</p><p>Level B2 dan C1 ditambahkan sebagai fondasi (pola kata kerja, nahwu, kosakata berita dan akademik); level C2 belum ada karena butuh banyak bacaan otentik. Label A1 sampai C1 hanyalah perkiraan berdasarkan CEFR. Kosakata dan kalimat disusun mandiri dan belum ditinjau pakar bahasa Arab.</p></details>`;
+let DP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(document.querySelector('.hero'))home()});
+// ===== STATE =====
+const D0=()=>({xp:0,streak:0,last:"",stars:{},name:"",av:"🦉",goal:20,wr:{},ans:0,cor:0,day:{d:"",xp:0},claim:"",full:"",certs:{}});let S=D0();
+try{const s=localStorage.getItem('arabiyyah3');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem('arabiyyah3',JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+const tp=(extra='')=>`<div class="top"><span class="logo">Arabiyyah</span><span><span class="pill">🔥 ${cs()}</span> <span class="pill">⭐ ${S.xp}</span>${DP?'<button class="pill" onclick="DP.prompt()">⬇️ Pasang</button>':''}</span></div>`;
+// ===== SHELL: navigasi, halaman, hadiah =====
+const WEB='https://kurniapedia.my.id',ALLI=U.flatMap(u=>u.it),AV=['🦉','🐪','🌙','⭐','🕌','📖'];
+const today=()=>new Date().toDateString(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function addXp(n){if(S.day.d!==today())S.day={d:today(),xp:0};S.xp+=n;S.day.xp+=n}
+function cs(){const y=new Date(Date.now()-864e5).toDateString();return S.last===today()||S.last===y?S.streak:0}
+const done=()=>U.filter(u=>S.stars[u.t]).length,lvl=()=>Math.floor(S.xp/200)+1,acc=()=>S.ans?Math.round(S.cor/S.ans*100)+'%':'–',lvAll=n=>LV[n].u.every(u=>S.stars[u[0]]);
+const BD=[
+{id:'f',e:'🌟',n:'Langkah Pertama',d:'Selesaikan 1 pelajaran',t:()=>done()>=1},
+{id:'s3',e:'🔥',n:'Rajin',d:'Streak 3 hari',t:()=>cs()>=3},
+{id:'s7',e:'🏆',n:'Konsisten',d:'Streak 7 hari',t:()=>cs()>=7},
+{id:'x1',e:'💎',n:'100 XP',d:'Kumpulkan 100 XP',t:()=>S.xp>=100},
+{id:'x5',e:'🚀',n:'500 XP',d:'Kumpulkan 500 XP',t:()=>S.xp>=500},
+{id:'x15',e:'👑',n:'1.500 XP',d:'Kumpulkan 1.500 XP',t:()=>S.xp>=1500},
+{id:'st',e:'⭐',n:'Bintang Sempurna',d:'3 bintang di 10 pelajaran',t:()=>U.filter(u=>S.stars[u.t]===3).length>=10},
+{id:'ac',e:'🎯',n:'Akurat',d:'Akurasi 90% (min. 50 jawaban)',t:()=>S.ans>=50&&S.cor/S.ans>=.9},
+{id:'a1',e:'🌱',n:'Lulus Pemula',d:'Tuntaskan level A1',t:()=>lvAll(0)},
+{id:'a2',e:'🌿',n:'Lulus Dasar',d:'Tuntaskan level A2',t:()=>lvAll(1)},
+{id:'cv',e:'🗣️',n:'Pembicara',d:'Tuntaskan Percakapan',t:()=>lvAll(3)},
+{id:'c1',e:'🎓',n:'Lulus C1',d:'Tuntaskan level C1',t:()=>lvAll(5)}];
+let NB='';const newB=b0=>{const n=BD.filter(b=>b.t()&&!b0.includes(b.id));return n.length?'<br><b>🏅 Lencana baru: '+n.map(b=>b.e+' '+b.n).join(', ')+'</b>':''};
+const unl=i=>i===0||!!S.stars[U[i-1].t];
+function nextU(){const i=U.findIndex((u,k)=>!S.stars[u.t]&&unl(k));return i<0?null:{i,u:U[i]}}
+function wotd(){const w=ALLI.filter(x=>!x.a.includes(' ')),d=new Date();return w[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%w.length]}
+function chest(){return S.claim!==today()?'<button class="btn g" style="margin:12px 0" onclick="claim()">🎁 Ambil hadiah harian (+20 XP)</button>':'<div class="card" style="text-align:center"><small>Hadiah harian hari ini sudah diambil ✅</small></div>'}
+function claim(){if(S.claim===today())return;addXp(20);S.claim=today();save();render()}
+const TABS=[['beranda','🏠','Beranda'],['belajar','📚','Belajar'],['kuis','🎯','Kuis'],['hadiah','🎁','Hadiah'],['profil','👤','Profil']];
+let TAB='beranda',SUB=null;
+function nav(t){TAB=t;SUB=null;render()}
+function sub(p){SUB=p;render()}
+function home(){render()}
+function render(){document.body.classList.remove('focus');scrollTo(0,0);
+ $.innerHTML=tp()+(SUB?PAGES[SUB]():VIEW[TAB]());
+ if(SUB==='sertifikat')drawNow();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===TAB?'on':''}" onclick="nav('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join('')}
+const VIEW={
+beranda:()=>{const n=nextU(),g=S.day.d===today()?S.day.xp:0,pc=Math.min(100,Math.round(g/S.goal*100)),w=wotd();
+ return `<div class="hero"><div class="greet">Ahlan wa sahlan</div><p><b>Halo, ${esc(S.name||'Sahabat')}! ${S.av}</b><br>Level ${lvl()} · ${S.xp} XP</p><div class="bar"><i style="width:${(S.xp%200)/2}%"></i></div></div>
+<div class="card"><b>🎯 Target hari ini</b><div class="prog" style="margin:8px 0"><i style="width:${pc}%"></i></div><small>${g} / ${S.goal} XP${pc>=100?' · tercapai! 🎉':''}</small></div>
+${n?`<button class="btn" onclick="learn(${n.i})">▶ Lanjutkan: ${n.u.t}</button>`:'<div class="card">🎉 Semua pelajaran sudah selesai!</div>'}${motiv()}
+<div class="stats"><div><b>${done()}/${U.length}</b><small>Pelajaran</small></div><div><b>${cs()} 🔥</b><small>Streak</small></div><div><b>${acc()}</b><small>Akurasi</small></div></div>
+<div class="card"><b>📅 Kata hari ini</b><div class="ar" style="font-size:38px;text-align:center">${w.a}</div><div style="text-align:center"><b>${w.i}</b> <small>${w.r}</small></div></div>${chest()}`},
+belajar:()=>{let h='<h2 style="margin-top:0">Peta belajar</h2>',idx=0;
+ LV.forEach((l,li)=>{h+=`<h2>${l.e} ${l.n} <small>${l.u.filter(u=>S.stars[u[0]]).length}/${l.u.length}</small></h2>`;
+  l.u.forEach(()=>{const i=idx++,u=U[i],lock=!unl(i),s=S.stars[u.t]||0;
+   h+=`<button class="unit" ${lock?'disabled':''} onclick="learn(${i})"><span class="ic" style="background:${G[li]}">${lock?'🔒':u.e}</span><span><b>${i+1}. ${u.t}</b><small>${u.it.length} materi</small></span><span class="st">${s?'⭐'.repeat(s):''}</span></button>`})});
+ return h},
+kuis:()=>{const dn=U.filter(u=>S.stars[u.t]),n=dn.flatMap(u=>u.it).length,wr=Object.keys(S.wr).length,b=(ic,g,t,d,f,off)=>`<button class="unit" ${off?'disabled':''} onclick="${f}"><span class="ic" style="background:${G[g]}">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`;
+ return `<h2 style="margin-top:0">Pusat Kuis</h2>${n<4?'<div class="tip">Selesaikan minimal 1 pelajaran di tab Belajar untuk membuka kuis.</div><br>':''}`
+ +b('🎲',1,'Kuis Acak','10 soal dari materi yang sudah kamu pelajari',"mix('acak')",n<4)
+ +b('⚡',5,'Kuis Cepat','5 soal singkat',"mix('cepat')",n<4)
+ +b('🛠️',4,'Latihan Kesalahan',wr?wr+' kata perlu diulang':'Belum ada kesalahan',"mix('salah')",!wr)
+ +'<h2>Kuis per level</h2>'+LV.map((l,li)=>{const c=dn.filter(u=>u.lv===l.n).flatMap(u=>u.it).length;return b(l.e,li,l.n,c>=4?c+' materi siap diuji':'Selesaikan pelajaran level ini dulu',`mix('lv',${li})`,c<4)}).join('')},
+hadiah:()=>`<h2 style="margin-top:0">Hadiah</h2><div class="card"><b>Level ${lvl()}</b><div class="prog" style="margin:8px 0"><i style="width:${(S.xp%200)/2}%"></i></div><small>${S.xp%200} / 200 XP menuju level ${lvl()+1}</small></div>${chest()}${certList()}<h2>🏅 Lencana (${BD.filter(b=>b.t()).length}/${BD.length})</h2><div class="bd">${BD.map(b=>{const k=b.t();return `<div class="b ${k?'':'lk'}"><span>${k?b.e:'🔒'}</span><b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div>`,
+profil:()=>{const lk=(p,t,d)=>`<button class="unit" onclick="sub('${p}')"><span><b>${t}</b><small>${d}</small></span><span class="st">›</span></button>`;
+ return `<h2 style="margin-top:0">Profil & Pengaturan</h2><div class="card"><div style="font-size:46px;text-align:center">${S.av}</div><label><b>Nama panggilan</b><input maxlength="20" value="${esc(S.name)}" placeholder="Nama kamu" onchange="setName(this.value)"></label><label style="display:block;margin-top:12px"><b>Nama pada sertifikat</b><input maxlength="40" value="${esc(S.full)}" placeholder="Nama lengkap" onchange="setFull(this.value)"></label><div class="chips">${AV.map(a=>`<button class="av ${a===S.av?'on':''}" onclick="setAv('${a}')">${a}</button>`).join('')}</div></div>
+<div class="card"><b>Target harian</b><div class="seg">${[10,20,30,50].map(g=>`<button class="${S.goal===g?'on':''}" onclick="setGoal(${g})">${g} XP</button>`).join('')}</div></div>
+<h2>Informasi</h2>${lk('tentang','Tentang Arabiyyah','Versi 1.0 dan dasar materi')}${lk('privasi','Kebijakan Privasi','Data apa yang disimpan')}${lk('syarat','Syarat Penggunaan','Aturan memakai aplikasi')}
+<h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><div class="foot">© 2026 <a href="https://kurniapedia.my.id" target="_blank" rel="noopener"><b>Kurniapedia</b></a><br>kurniapedia.my.id · Arabiyyah v1.0</div>`}};
+function setName(v){S.name=v.trim().slice(0,20);save()}
+function setAv(a){S.av=a;save();render()}
+function setGoal(g){S.goal=g;save();render()}
+let rc=0;function rst(b){if(!rc){rc=1;b.textContent='⚠️ Ketuk lagi untuk menghapus semua data';setTimeout(()=>{rc=0;if(b.isConnected)b.textContent='🗑️ Hapus semua data'},4000)}else{rc=0;S=D0();save();render()}}
+function mix(m,a){const dn=U.filter(u=>S.stars[u.t]);let its=dn.flatMap(u=>u.it),n=10;
+ if(m==='cepat')n=5;if(m==='salah'){its=ALLI.filter(x=>S.wr[x.a])}
+ if(m==='lv')its=dn.filter(u=>u.lv===LV[a].n).flatMap(u=>u.it);
+ if(!its.length)return;
+ document.body.classList.add('focus');its=sh(its).slice(0,n);
+ const qs=its.map(x=>({x,t:x.a.split(' ').length>=3&&Math.random()<.6?3:Math.floor(Math.random()*2)})),sm=its.filter(x=>x.a.split(' ').length<=2);
+ if(sm.length>=4)qs.splice(Math.min(3,qs.length),0,{m:sh(sm).slice(0,4)});
+ Q={i:-1,h:5,miss:0,ok:0,n:qs.length,queue:qs,done:0,ans:false};ask()}
+const BK='<button class="btn g" style="margin-bottom:12px" onclick="nav(\'profil\')">← Kembali</button>',LNK=`<a href="${WEB}" target="_blank" rel="noopener"><b>Kurniapedia</b></a>`;
+const PAGES={
+tentang:()=>BK+`<div class="card doc"><h3 style="margin-top:0">Arabiyyah</h3><p>Aplikasi belajar bahasa Arab untuk orang Indonesia, dikemas seperti game dan kuis. Belajar dari sapaan dan perkenalan sampai fondasi tingkat B2 dan C1, lengkap dengan percakapan sehari-hari.</p><h3>Fitur</h3><ul><li>${U.length} pelajaran dan ${ALLI.length} butir materi dalam 6 level</li><li>Latihan: pilihan ganda dua arah, susun kalimat, dan mencocokkan</li><li>Target harian, streak, XP, level pemain, dan lencana</li><li>Latihan Kesalahan untuk mengulang kata yang masih salah</li><li>Mode terang dan gelap, bisa dipasang sebagai aplikasi (PWA) dan dipakai offline</li></ul><h3>Dasar materi</h3>${REF.replace('<details class="ref">','<details class="ref" open>')}<h3>Catatan</h3><p>Materi disusun mandiri dan belum ditinjau pakar bahasa Arab. Jika menemukan kekeliruan, mohon beri tahu kami lewat situs di bawah ini agar bisa diperbaiki.</p><h3>Pembuat</h3><p>Dibuat oleh ${LNK} · <a href="${WEB}" target="_blank" rel="noopener">kurniapedia.my.id</a><br>Versi 1.0 · Desember 2026</p></div>`,
+privasi:()=>BK+`<div class="card doc"><h3 style="margin-top:0">Kebijakan Privasi</h3><p><small>Berlaku sejak 4 Desember 2026</small></p><p>Arabiyyah tidak meminta akun, email, nomor telepon, atau data identitas lain. Kamu bisa memakai semua fitur tanpa mendaftar.</p><h3>1. Data yang disimpan di perangkatmu</h3><p>Nama panggilan (opsional), avatar, target harian, pilihan tema, serta progres belajar: bintang, XP, streak, statistik jawaban, dan daftar kata yang perlu diulang. Semua ini disimpan di penyimpanan lokal browser (localStorage) pada perangkatmu dan tidak dikirim ke server kami.</p><h3>2. Layanan pihak ketiga</h3><ul><li><b>Google Fonts:</b> font dimuat dari server Google, sehingga Google dapat menerima alamat IP dan informasi browser sesuai kebijakan privasi Google.</li><li><b>Penyedia hosting</b> (saat ini Cloudflare Pages) dapat mencatat data teknis standar seperti alamat IP dan waktu akses untuk keamanan dan operasional.</li></ul><p>Versi ini tidak memasang iklan, pelacak, maupun analitik pihak ketiga.</p><h3>3. Cookie dan cache</h3><p>Aplikasi tidak memakai cookie. Aplikasi memakai localStorage dan cache browser (service worker) agar bisa dibuka tanpa internet.</p><h3>4. Anak-anak</h3><p>Aplikasi ini dapat dipakai pelajar dari berbagai usia dan tidak sengaja mengumpulkan data pribadi anak. Kami menyarankan pendamping mengingatkan anak agar memakai nama panggilan, bukan nama lengkap.</p><h3>5. Menghapus data</h3><p>Buka Profil lalu pilih “Hapus semua data”, atau hapus data situs ini lewat pengaturan browser. Perlu diingat, siapa pun yang memakai perangkat dan browser yang sama dapat melihat progresmu.</p><h3>6. Perubahan kebijakan</h3><p>Jika kelak ditambahkan fitur seperti akun, penyimpanan awan, atau analitik, kebijakan ini akan diperbarui sebelum fitur tersebut aktif.</p><h3>7. Kontak</h3><p>Pertanyaan tentang privasi dapat disampaikan melalui ${LNK} (<a href="${WEB}" target="_blank" rel="noopener">kurniapedia.my.id</a>).</p></div>`,
+syarat:()=>BK+`<div class="card doc"><h3 style="margin-top:0">Syarat Penggunaan</h3><p><small>Berlaku sejak 4 Desember 2026</small></p><p>Dengan memakai Arabiyyah, kamu menyetujui syarat berikut.</p><h3>1. Penggunaan</h3><p>Aplikasi disediakan gratis untuk belajar pribadi dan nonkomersial. Kamu tidak diperkenankan menyalin, menjual, atau menyebarluaskan ulang materi atau kode aplikasi tanpa izin tertulis, serta tidak boleh mengganggu atau menyalahgunakan layanan.</p><h3>2. Isi materi</h3><p>Materi disusun mandiri untuk tujuan belajar dan belum ditinjau pakar. Kami berusaha akurat, tetapi tidak menjamin materi bebas dari kesalahan. Aplikasi ini bukan pengganti guru atau lembaga bahasa; untuk pelafalan dan tata bahasa yang mendalam, belajarlah bersama pengajar.</p><h3>3. Hak cipta</h3><p>© 2026 ${LNK}. Nama buku dan lembaga yang disebut sebagai rujukan adalah milik masing-masing pemiliknya dan tidak berafiliasi dengan aplikasi ini.</p><h3>4. Progres dan data</h3><p>Progres tersimpan di perangkatmu dan dapat hilang jika data browser dihapus atau perangkat diganti. Kamu bertanggung jawab atas data di perangkatmu sendiri.</p><h3>5. Tanpa jaminan dan batasan tanggung jawab</h3><p>Layanan diberikan apa adanya tanpa jaminan tertentu. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian yang timbul dari penggunaan atau ketidakmampuan menggunakan aplikasi.</p><h3>6. Perubahan</h3><p>Kami dapat mengubah aplikasi dan syarat ini sewaktu-waktu. Penggunaan lanjutan berarti kamu menerima perubahan tersebut.</p><h3>7. Hukum yang berlaku</h3><p>Syarat ini tunduk pada hukum Republik Indonesia.</p><h3>8. Kontak</h3><p>Hubungi kami melalui ${LNK} (<a href="${WEB}" target="_blank" rel="noopener">kurniapedia.my.id</a>).</p></div>`};
+// ===== Motivasi & sertifikat =====
+const MOT=[['Satu kata baru setiap hari, dalam setahun kamu sudah mengenal 365 kata.',''],['Tidak perlu sempurna. Salah itu tanda kamu sedang belajar.',''],['Lima menit yang rutin lebih berharga daripada dua jam sekali sebulan.',''],['Bahasa Arab terasa sulit di awal, lalu perlahan terasa akrab. Teruskan.',''],['Setiap huruf yang kamu kenali adalah pintu menuju bacaan yang lebih luas.',''],['Ulangi kata yang salah hari ini, besok ia jadi kata yang kamu kuasai.',''],['Siapa bersungguh-sungguh, ia akan mendapatkan.','مَنْ جَدَّ وَجَدَ'],['Ilmu adalah cahaya.','الْعِلْمُ نُورٌ'],['Sabar adalah kunci kelapangan.','الصَّبْرُ مِفْتَاحُ الْفَرَجِ'],['Belajar di waktu kecil bagaikan mengukir di batu.','الْعِلْمُ فِي الصِّغَرِ كَالنَّقْشِ فِي الْحَجَرِ'],['Kamu sudah sampai sejauh ini. Satu pelajaran lagi hari ini?',''],['Berbicara pelan-pelan tidak apa-apa. Yang penting kamu berani mencoba.','']];
+let MI=0;
+function motiv(){const d=new Date(),m=MOT[(d.getFullYear()*372+d.getMonth()*31+d.getDate()+MI)%MOT.length],c=cs();
+ return `<div class="card mot" id="mot"><b>Semangat Belajar</b><p>${c>=2?`Hebat! Kamu sudah belajar ${c} hari berturut-turut. `:''}${m[0]}</p>${m[1]?`<div class="ar mar">${m[1]}</div>`:''}<button class="lnk" onclick="nextMot()">Pesan lain ›</button></div>`}
+function nextMot(){MI++;document.getElementById('mot').outerHTML=motiv()}
+const CODES=['A1','A2','B1','PC','B2','C1'];let CERT=0;
+function setFull(v){S.full=v.trim().slice(0,40);save();const b=document.getElementById('dl');if(b)b.disabled=!S.full}
+function certList(){return '<h2>Sertifikat</h2>'+LV.map((l,li)=>{const ok=lvAll(li),r=l.u.filter(u=>!S.stars[u[0]]).length;
+ return `<button class="unit" ${ok?'':'disabled'} onclick="openCert(${li})"><span class="ic" style="background:${G[li]}">${ok?'🎓':'🔒'}</span><span><b>${l.n}</b><small>${ok?'Sertifikat siap diunduh':'Selesaikan '+r+' pelajaran lagi'}</small></span><span class="st">${ok?'›':''}</span></button>`}).join('')}
+function openCert(li){CERT=li;sub('sertifikat')}
+PAGES.sertifikat=()=>`<button class="btn g" style="margin-bottom:12px" onclick="nav('hadiah')">← Kembali</button><h2 style="margin-top:0">Sertifikat ${LV[CERT].n}</h2>${S.full?'':'<div class="tip">Isi nama lengkapmu di Profil agar tercetak di sertifikat.<br><button class="lnk" onclick="nav(\'profil\')">Buka Profil ›</button></div>'}<canvas id="cv" class="cert" width="1600" height="1130"></canvas><button class="btn" style="margin-top:12px" id="dl" onclick="dlCert()" ${S.full?'':'disabled'}>Unduh sertifikat (PNG)</button><small style="display:block;margin-top:8px">Penghargaan penyelesaian belajar mandiri di Arabiyyah, bukan ijazah atau sertifikasi resmi.</small>`;
+function drawNow(){const c=document.getElementById('cv');if(c)drawCert(c,CERT)}
+function dlCert(){const c=document.getElementById('cv');c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Sertifikat-Arabiyyah-'+CODES[CERT]+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})}
+async function drawCert(c,li){
+ const x=c.getContext&&c.getContext('2d');if(!x)return;
+ try{await Promise.all(['700 60px "Playfair Display"','600 24px "Plus Jakarta Sans"','400 24px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1600,H=1130,L=LV[li],n=L.u.length,m=L.u.reduce((a,u)=>a+u[3].split(';').length,0),av=(L.u.reduce((a,u)=>a+(S.stars[u[0]]||0),0)/n).toFixed(1).replace('.',','),nm=S.full||'Nama Lengkap',code=CODES[li];
+ if(S.full&&!S.certs[li]){S.certs[li]=new Date().toISOString().slice(0,10);save()}
+ const iso=S.certs[li]||new Date().toISOString().slice(0,10),dt=new Date(iso+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),
+ no='ARB-'+code+'-'+iso.replace(/-/g,'')+'-'+[...nm+li].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7).toString(36).toUpperCase().slice(-4).padStart(4,'0'),
+ SF='"Playfair Display",Georgia,serif',SS='"Plus Jakarta Sans",system-ui,sans-serif',PL='#4a2a6a',GD='#b8923a',MU='#5c5470';
+ c.width=W;c.height=H;
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#f6eddc');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle=PL;x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);x.strokeStyle=GD;x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);x.lineWidth=1.5;x.strokeRect(76,76,W-152,H-152);
+ [[62,62],[W-62,62],[62,H-62],[W-62,H-62]].forEach(([a,b])=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle=GD;x.fillRect(-13,-13,26,26);x.fillStyle='#fffdf8';x.fillRect(-6,-6,12,12);x.restore()});
+ const T=(t,y,f,col,sp,cx)=>{x.font=f;x.fillStyle=col;x.textAlign='center';if('letterSpacing' in x)x.letterSpacing=sp||'0px';x.fillText(t,cx===undefined?W/2:cx,y)};
+ T('ARABIYYAH',185,'600 32px '+SS,GD,'12px');
+ T('Sertifikat',295,'700 104px '+SF,PL,'2px');
+ T('PENYELESAIAN BELAJAR BAHASA ARAB',348,'600 23px '+SS,MU,'7px');
+ x.fillStyle=GD;x.fillRect(W/2-170,385,140,3);x.fillRect(W/2+30,385,140,3);x.save();x.translate(W/2,386.5);x.rotate(Math.PI/4);x.fillRect(-8,-8,16,16);x.restore();
+ T('Diberikan kepada',460,'400 28px '+SS,MU,'1px');
+ let fs=88;x.font='700 '+fs+'px '+SF;while(x.measureText(nm).width>1150&&fs>40){fs-=4;x.font='700 '+fs+'px '+SF}
+ T(nm,570,'700 '+fs+'px '+SF,'#2e2a4d','0px');
+ x.fillStyle=GD;x.fillRect(W/2-440,600,880,3);
+ T('telah menyelesaikan seluruh pelajaran pada level',675,'400 29px '+SS,MU,'0px');
+ T(L.n,752,'700 56px '+SF,PL,'1px');
+ T(n+' pelajaran  ·  '+m+' materi  ·  rata-rata '+av+' dari 3 bintang',806,'400 25px '+SS,MU,'0px');
+ const sx=W/2,sy=905,rg=x.createRadialGradient(sx-20,sy-20,8,sx,sy,72);rg.addColorStop(0,'#f4dea4');rg.addColorStop(1,GD);
+ x.fillStyle=rg;x.beginPath();x.arc(sx,sy,70,0,7);x.fill();x.strokeStyle='#fffdf8';x.lineWidth=3;x.beginPath();x.arc(sx,sy,58,0,7);x.stroke();
+ T(code,sy+14,'700 40px '+SF,PL,'0px');
+ const col=(cx,top,bot)=>{x.fillStyle=PL;x.fillRect(cx-170,sy+12,340,2);T(top,sy-6,'600 27px '+SF,'#2e2a4d','0px',cx);T(bot,sy+48,'600 19px '+SS,MU,'3px',cx)};
+ col(330,dt,'TANGGAL TERBIT');col(W-330,'Kurniapedia','PENGEMBANG ARABIYYAH');
+ T('No. '+no,1010,'600 20px '+SS,GD,'3px');
+ T('Penghargaan penyelesaian belajar mandiri di Arabiyyah  ·  kurniapedia.my.id',1040,'400 17px '+SS,MU,'0px');
+}
+// ===== LEARN =====
+function learn(i){scrollTo(0,0);document.body.classList.add('focus');const u=U[i];
+  $.innerHTML=tp()+`<button class="btn g" onclick="home()" style="margin-bottom:14px">← Kembali</button><h2 style="margin-top:0">${u.lv} · ${u.t}</h2><div class="tip">💡 ${u.tip}</div><div class="grid">${u.it.map(x=>`<div class="fc"><div class="ar">${x.a}</div><b>${x.i}</b><small>${x.r}</small></div>`).join('')}</div><button class="btn" onclick="start(${i})">Mulai Kuis 🎮</button>`;
+}
+// ===== QUIZ =====
+let Q;
+const hd=()=>`<div class="top"><button class="pill" onclick="home()">✕</button><div class="prog"><i style="width:${Q.done/Q.n*100}%"></i></div><span class="pill">❤️ ${Q.h}</span></div>`;
+const sp=a=>a.replace(/'/g,'');
+function start(i){const u=U[i],its=sh(u.it).slice(0,8),
+ qs=its.map(x=>({x,t:x.a.split(' ').length>=3&&Math.random()<.6?3:Math.floor(Math.random()*2)})),
+ sm=u.it.filter(x=>x.a.split(' ').length<=2);
+ if(sm.length>=4)qs.splice(Math.min(3,qs.length),0,{m:sh(sm).slice(0,4)});
+ Q={i,h:5,miss:0,ok:0,n:qs.length,queue:qs,done:0,ans:false};ask()}
+function ask(){scrollTo(0,0);
+ if(Q.h<=0)return end(false);if(!Q.queue.length)return end(true);
+ const c=Q.c=Q.queue[0];Q.ans=false;
+ if(c.m)return match(c.m);if(c.t===3)return arrange();
+ const pool=[...(Q.i>=0?U[Q.i].it:[]),...U.flatMap(z=>z.it)],f=Q.f=c.t===1?'a':'i';
+ let o=[c.x[f]];for(const p of sh(pool)){if(o.length>=4)break;if(!o.includes(p[f]))o.push(p[f])}
+ o=sh(o);
+ const q=c.t===0?`<div class="ar">${c.x.a}</div><br><small>Apa artinya?</small>`:`<div class="t">${c.x.i}</div><small>Pilih tulisan Arabnya</small>`;
+ $.innerHTML=hd()+`<div class="q">${q}</div>`+o.map(v=>`<button class="opt ${f==='a'?'ar':''}" data-v="${v.replace(/"/g,'&quot;')}" onclick="pick(this)">${v}</button>`).join('')+'<div id="fb"></div>';
+ }
+function fbk(r,c){document.getElementById('fb').innerHTML=`<div class="fb ${r?'ok':'no'}"><p>${r?'✅ Benar! Mantap!':'❌ Kurang tepat'}</p><div class="ar" style="font-size:26px;text-align:right">${c.x.a}</div><div style="margin-bottom:10px"><b>${c.x.i}</b> <small>${c.x.r}</small></div><button class="btn" onclick="ask()">Lanjut</button></div>`;document.getElementById('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function fin(r,c){Q.queue.shift();S.ans++;if(r){S.cor++;delete S.wr[c.x.a]}else S.wr[c.x.a]=1;save();if(r){Q.done++;Q.ok++}else{Q.h--;Q.miss++;Q.queue.push({x:c.x,t:c.t===3?1:1-c.t})}fbk(r,c)}
+function pick(b){if(Q.ans)return;Q.ans=true;const c=Q.c,r=b.dataset.v===c.x[Q.f];document.querySelectorAll('.opt').forEach(o=>{if(o.dataset.v===c.x[Q.f])o.classList.add('ok')});if(!r)b.classList.add('no');fin(r,c)}
+// susun kalimat
+function arrange(){scrollTo(0,0);const w=Q.c.x.a.split(' ');Q.w=w;Q.sel=[];Q.bank=sh(w.map((t,k)=>({t,k})));Q.ans=false;drawA()}
+function drawA(){const c=Q.c,ch=(b,f)=>`<button class="chip" onclick="${f}(${b.k})">${b.t}</button>`;
+ $.innerHTML=hd()+`<div class="q"><div class="t">${c.x.i}</div><small>Susun kalimat Arab yang benar</small></div><div class="ans ar">${Q.sel.map(b=>ch(b,'us')).join('')}</div><div class="bank ar">${Q.bank.filter(b=>!Q.sel.includes(b)).map(b=>ch(b,'sl')).join('')}</div><button class="btn" ${Q.sel.length===Q.w.length?'':'disabled'} onclick="chk()">Periksa</button><div id="fb"></div>`}
+function sl(k){Q.sel.push(Q.bank.find(b=>b.k===k));drawA()}
+function us(k){Q.sel=Q.sel.filter(b=>b.k!==k);drawA()}
+function chk(){if(Q.ans)return;Q.ans=true;const c=Q.c,r=Q.sel.map(b=>b.t).join(' ')===c.x.a;document.querySelector('.btn').style.display='none';document.querySelectorAll('.chip').forEach(x=>x.disabled=true);fin(r,c)}
+// mencocokkan
+function match(m){Q.m=m;Q.mA=sh([0,1,2,3]);Q.mI=sh([0,1,2,3]);Q.mp=null;Q.md=[];drawM()}
+function drawM(){const m=Q.m,d=i=>Q.md.includes(i);
+ $.innerHTML=hd()+`<div class="q"><div class="t">Cocokkan pasangan</div><small>Ketuk tulisan Arab, lalu artinya</small></div><div class="mg"><div>${Q.mA.map(i=>`<button class="opt ar ${d(i)?'ok':''} ${Q.mp===i?'sel':''}" ${d(i)?'disabled':''} onclick="ma(${i})">${m[i].a}</button>`).join('')}</div><div>${Q.mI.map(i=>`<button class="opt ${d(i)?'ok':''}" ${d(i)?'disabled':''} onclick="mi(${i})">${m[i].i}</button>`).join('')}</div></div>`}
+function ma(i){Q.mp=i;drawM()}
+function mi(j){if(Q.mp===null)return;if(Q.mp===j){Q.md.push(j);S.ans++;S.cor++;delete S.wr[Q.m[j].a]}else{Q.h--;Q.miss++;S.ans++;S.wr[Q.m[Q.mp].a]=1}Q.mp=null;
+ if(Q.h<=0)return end(false);
+ if(Q.md.length===4){Q.queue.shift();Q.done++;Q.ok+=2;return ask()}drawM()}
+function end(win){scrollTo(0,0);document.body.classList.remove('focus');const B0=BD.filter(b=>b.t()).map(b=>b.id);NB='';
+  const s=win?(Q.miss===0?3:Q.miss<=2?2:1):0,xp=win?Q.ok*10+s*5:0;
+  if(win){if(Q.i>=0)S.stars[U[Q.i].t]=Math.max(S.stars[U[Q.i].t]||0,s);addXp(xp);
+    const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}save();NB=newB(B0)}
+  const nxt=win&&Q.i>=0&&Q.i+1<U.length;
+  $.innerHTML=tp()+`<div class="center"><div class="big">${win?'🎉':'💔'}</div><h2 style="font-size:24px;color:var(--tx);text-transform:none">${win?'Pelajaran selesai!':'Nyawa habis'}</h2><p>${win?`${'⭐'.repeat(s)} · +${xp} XP${NB}`:'Tenang, ulangi materinya dulu lalu coba lagi.'}</p><br>${nxt?`<button class="btn" onclick="learn(${Q.i+1})">Pelajaran berikutnya →</button><br>`:''}<button class="btn g" onclick="${win||Q.i<0?'home()':`learn(${Q.i})`}">${win||Q.i<0?'Selesai':'Pelajari lagi'}</button></div>`;
+}
+home();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
