@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ec4899"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Arabiyyah – Belajar Bahasa Arab</title>
+<meta name="theme-color" content="#7a3f9d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Arabiyyah – Belajar Bahasa Arab</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff7ed;--card:#fff;--tx:#1e1b4b;--mu:#555a6b;--pr:#a21caf;--pr2:#ec4899;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--bd:#e5e7eb;--gold:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -61,6 +61,21 @@ footer{max-width:560px;margin:0 auto;padding:8px 16px 28px;text-align:center;fon
 footer a{color:var(--pr);text-decoration:none}footer a:hover{text-decoration:underline}
 .ref{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:18px;font-size:13px;color:var(--tx)}
 .ref summary{font-weight:700;cursor:pointer}.ref p{margin:8px 0 0;color:var(--mu)}
+/* palet lembut */
+:root{--bg:#faf6ff;--card:#fff;--tx:#2e2a4d;--mu:#5c6076;--pr:#7a3f9d;--pr2:#9b5fc4;--ok:#2f855a;--okb:#e3f4ea;--no:#c0453a;--nob:#fbe7e4;--bd:#e6dff0;--gold:#d99a2b}
+:root[data-theme="dark"]{--bg:#17132b;--card:#221c3d;--tx:#e9e5f5;--mu:#b8b2d0;--pr:#d8b4fe;--pr2:#a77bd1;--ok:#6fcf97;--okb:#173a2a;--no:#f28b82;--nob:#43211f;--bd:#3a3260}
+html{background:linear-gradient(160deg,#f6efff,#fff6ee 50%,#eaf4ff)}
+:root[data-theme="dark"]{background:linear-gradient(160deg,#241a45,#17132b 50%,#10243d)}
+.hero{background:linear-gradient(135deg,#6a4fb3,#a8497f 60%,#a65a3a);box-shadow:0 6px 18px rgba(106,79,179,.22)}
+.hero p{opacity:.97}.bar i{background:#f6e3b4}
+.btn{background:linear-gradient(135deg,#8a4fb8,#b04a78);box-shadow:0 3px 0 rgba(70,30,90,.28)}
+.logo{background:linear-gradient(90deg,#7a3f9d,#b04a78);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .logo{background:linear-gradient(90deg,#e9b8ff,#ffb3c8);-webkit-background-clip:text;background-clip:text}
+.prog i{background:linear-gradient(90deg,#6fcf97,#e7c46a)}
+.unit,.fc,.opt{box-shadow:0 2px 8px rgba(70,40,110,.08)}
+.fb{box-shadow:0 -4px 14px rgba(70,40,110,.10)}
+@media(hover:hover){.unit:not(:disabled):hover,.opt:hover{border-color:var(--pr2)}}
+.opt.sel{border-color:var(--pr2)}
 </style>
 </head>
 <body>
@@ -110,26 +125,35 @@ A(3,["Di Rumah","🏠","Gunakan يَا untuk memanggil: يَا أُمِّي (wah
 ["Di Pasar","🛒","جِدًّا berarti “sekali”; هَلْ يُمْكِنُ …؟ dipakai untuk meminta dengan sopan, misalnya saat menawar.","كَمْ سِعْرُ الْكِيلُو؟|Berapa harga per kilo?|;هٰذَا غَالٍ جِدًّا|Ini mahal sekali|;أَعْطِنِي كِيلُو تُفَّاحٍ|Beri saya sekilo apel|;هَلْ يُمْكِنُ تَخْفِيضُ السِّعْرِ؟|Bisakah harganya dikurangi?|;هَلْ عِنْدَكُمْ خُضْرَوَاتٌ طَازَجَةٌ؟|Apakah ada sayur segar?|;أُرِيدُ أَنْ أَشْتَرِيَ سَمَكًا|Saya ingin membeli ikan|;خُذِ الْبَاقِيَ|Ambil kembaliannya|"],
 ["Di Rumah Sakit","🏥","أَشْعُرُ بِ … = “saya merasa …”. Sebutkan bagian yang sakit setelah أَلَمٌ فِي.","أَشْعُرُ بِأَلَمٍ فِي رَأْسِي|Kepala saya terasa sakit|;أَيْنَ الطَّبِيبُ؟|Di mana dokternya?|;عِنْدِي حُمَّى وَسُعَالٌ|Saya demam dan batuk|;خُذْ هٰذَا الدَّوَاءَ مَرَّتَيْنِ|Minum obat ini dua kali|;أَحْتَاجُ إِلَى مَوْعِدٍ|Saya butuh janji temu|;أَيْنَ الصَّيْدَلِيَّةُ؟|Di mana apotek?|;أَتَمَنَّى لَكَ الشِّفَاءَ|Semoga lekas sembuh|"],
 ["Di Bandara","✈️","Kata الرِّحْلَة = penerbangan/perjalanan, الطَّائِرَة = pesawat.","أَيْنَ بَوَّابَةُ الصُّعُودِ؟|Di mana gerbang naik pesawat?|;هٰذَا جَوَازُ سَفَرِي|Ini paspor saya|;أَيْنَ أَسْتَلِمُ حَقِيبَتِي؟|Di mana saya mengambil koper saya?|;مَتَى تُقْلِعُ الطَّائِرَةُ؟|Kapan pesawat lepas landas?|;تَأَخَّرَتِ الرِّحْلَةُ سَاعَةً|Penerbangan terlambat satu jam|;أُرِيدُ مَقْعَدًا بِجَانِبِ النَّافِذَةِ|Saya mau kursi dekat jendela|;أَيْنَ مَكْتَبُ الْجَوَازَاتِ؟|Di mana kantor imigrasi?|"]);
-const G=['linear-gradient(135deg,#a7f3d0,#34d399)','linear-gradient(135deg,#fde68a,#fb923c)','linear-gradient(135deg,#fbcfe8,#c084fc)','linear-gradient(135deg,#bae6fd,#6366f1)'];
+const G=['linear-gradient(135deg,#d6f2e4,#8fd0b0)','linear-gradient(135deg,#fdeec8,#f2b987)','linear-gradient(135deg,#f6d9ea,#c9a6e6)','linear-gradient(135deg,#d3e9fb,#9fb0ea)','linear-gradient(135deg,#fbd9d4,#e8a0a0)','linear-gradient(135deg,#e1d9fb,#a99be3)'];
+A(2,["Idhafah","🔗","Idhafah = dua kata berurutan. Kata pertama tanpa ال dan tanwin; kata kedua berharakat kasrah.","كِتَابُ الطَّالِبِ|Buku murid|;بَيْتُ الْمُدِيرِ|Rumah direktur|;مُعَلِّمُ اللُّغَةِ الْعَرَبِيَّةِ|Guru bahasa Arab|;بَابُ الْمَسْجِدِ|Pintu masjid|;مِفْتَاحُ السَّيَّارَةِ|Kunci mobil|;قَلَمُ الْمُعَلِّمِ|Pena guru|"],
+["Pola Kata Kerja (Wazan)","🧬","Satu akar kata bisa membentuk banyak makna lewat pola (wazan), contoh akar ع-ل-م.","عَلَّمَ|Mengajar (فَعَّلَ)|‘allama;تَعَلَّمَ|Belajar (تَفَعَّلَ)|ta‘allama;أَعْلَمَ|Memberi tahu (أَفْعَلَ)|a‘lama;اِسْتَعْلَمَ|Menanyakan / mencari tahu (اِسْتَفْعَلَ)|ista‘lama;تَفَاهَمَ|Saling memahami (تَفَاعَلَ)|tafahama;اِجْتَمَعَ|Berkumpul (اِفْتَعَلَ)|ijtama‘a;اِنْكَسَرَ|Patah / pecah (اِنْفَعَلَ)|inkasara;كَاتَبَ|Berkorespondensi (فَاعَلَ)|kaataba"],
+["Isim Fa’il & Maf’ul","🔍","Pola فَاعِل = pelaku (penulis), pola مَفْعُول = yang dikenai (yang ditulis).","كَاتِب|Penulis|katib;مَكْتُوب|Yang ditulis / tertulis|maktub;عَالِم|Orang berilmu|‘alim;مَعْلُوم|Yang diketahui|ma‘lum;قَارِئ|Pembaca|qari’;مَقْرُوء|Yang dibaca|maqru’;فَاتِح|Pembuka|fatih;مَفْتُوح|Yang terbuka|maftuh"],
+["Kaana & Inna","⚙️","كَانَ dan saudaranya menjadikan khabar manshub; إِنَّ dan saudaranya menjadikan isim manshub.","كَانَ الْجَوُّ جَمِيلًا|Cuaca dahulu indah|;إِنَّ اللّٰهَ غَفُورٌ رَحِيمٌ|Sungguh Allah Maha Pengampun, Maha Penyayang|;لَيْسَ الطَّالِبُ كَسْلَانَ|Murid itu tidak malas|;أَصْبَحَ الْجَوُّ بَارِدًا|Cuaca menjadi dingin|;لَعَلَّ الْأَمْرَ سَهْلٌ|Mudah-mudahan urusannya mudah|;لٰكِنَّ الْوَقْتَ ضَيِّقٌ|Tetapi waktunya sempit|"],
+["Kalimat Syarat & Relatif","🧩","الَّذِي (lk) dan الَّتِي (pr) berarti “yang”. إِنْ = jika (mungkin terjadi), لَوْ = seandainya.","إِنْ دَرَسْتَ نَجَحْتَ|Jika kamu belajar, kamu lulus|;لَوْ كُنْتُ غَنِيًّا لَسَافَرْتُ|Seandainya aku kaya, aku akan bepergian|;الْكِتَابُ الَّذِي قَرَأْتُهُ مُفِيدٌ|Buku yang kubaca itu bermanfaat|;هٰذِهِ الطَّالِبَةُ الَّتِي نَجَحَتْ|Inilah murid perempuan yang lulus|;مَنْ زَرَعَ حَصَدَ|Siapa menanam, ia akan menuai|;لَا أَعْرِفُ مَا تَقْصِدُ|Aku tidak tahu maksudmu|"],
+["Kosakata Berita","📰","Kosakata ini sering muncul di media berbahasa Arab.","حُكُومَة|Pemerintah|hukumah;اِقْتِصَاد|Ekonomi|iqtishad;اِنْتِخَابَات|Pemilihan umum|intikhabat;اِتِّفَاقِيَّة|Perjanjian|ittifaqiyyah;أَزْمَة|Krisis|azmah;مُؤْتَمَر|Konferensi|mu’tamar;قَرَار|Keputusan|qarar;وِزَارَة|Kementerian|wizarah"],
+["Kosakata Akademik","🎓","Kosakata untuk membaca artikel ilmiah dan buku kuliah.","بَحْث|Penelitian / makalah|bahts;نَتِيجَة|Hasil / kesimpulan|natijah;نَظَرِيَّة|Teori|nazhariyyah;دِرَاسَة|Studi / kajian|dirasah;مَصْدَر|Sumber|mashdar;تَحْلِيل|Analisis|tahlil;فَرْضِيَّة|Hipotesis|fardhiyyah;مَنْهَج|Metode / kurikulum|manhaj"],
+["Jamak Taksir","📚","Jamak taksir mengubah bentuk kata dasar, jadi harus dihafal per kata.","كُتُب|Buku-buku (jamak كِتَاب)|kutub;رِجَال|Para lelaki (jamak رَجُل)|rijal;بُيُوت|Rumah-rumah (jamak بَيْت)|buyut;طُلَّاب|Para pelajar (jamak طَالِب)|thullab;مَدَارِس|Sekolah-sekolah (jamak مَدْرَسَة)|madaris;أَقْلَام|Pena-pena (jamak قَلَم)|aqlam"],
+["Hikmah & Peribahasa","💎","Ungkapan hikmah sering dipakai dalam tulisan formal; tidak semuanya hadis.","مَنْ جَدَّ وَجَدَ|Siapa bersungguh-sungguh, ia akan mendapatkan|;الْعِلْمُ نُورٌ|Ilmu adalah cahaya|;الصَّبْرُ مِفْتَاحُ الْفَرَجِ|Sabar adalah kunci kelapangan|;الْوَقْتُ كَالسَّيْفِ|Waktu bagaikan pedang|;خَيْرُ الْكَلَامِ مَا قَلَّ وَدَلَّ|Sebaik-baik ucapan adalah yang singkat dan bermakna|;الْعِلْمُ فِي الصِّغَرِ كَالنَّقْشِ فِي الْحَجَرِ|Belajar di waktu kecil bagaikan mengukir di batu|"]);
 const ALL=LV.flatMap(l=>l.u),T=n=>ALL.find(u=>u[0]===n);
-const PL=[["Pemula · A1","🌱",["Sapaan","Perkenalan","Kata Penunjuk","Kata Tanya","Angka 1–10","Keluarga","Benda Sekitar","Warna","Anggota Tubuh","Makanan & Minuman"]],["Dasar · A2","🌿",["Hari dalam Sepekan","Hewan","Profesi","Tempat","Sifat & Lawan Kata","Kata Kerja Lampau","Huruf Jar","Fi’il Mudhari’"]],["Menengah · B1","🌳",["Kata Perintah","Kata Sambung","Ungkapan Sehari-hari","Kalimat Lengkap","Latihan Susun Kalimat"]],["Percakapan","🗣️",["Di Rumah","Di Sekolah","Di Kantor","Di Pasar","Di Rumah Sakit","Di Bandara"]]];
+const PL=[["Pemula · A1","🌱",["Sapaan","Perkenalan","Kata Penunjuk","Kata Tanya","Angka 1–10","Keluarga","Benda Sekitar","Warna","Anggota Tubuh","Makanan & Minuman"]],["Dasar · A2","🌿",["Hari dalam Sepekan","Hewan","Profesi","Tempat","Sifat & Lawan Kata","Kata Kerja Lampau","Huruf Jar","Fi’il Mudhari’"]],["Menengah · B1","🌳",["Kata Perintah","Kata Sambung","Ungkapan Sehari-hari","Kalimat Lengkap","Idhafah","Latihan Susun Kalimat"]],["Percakapan","🗣️",["Di Rumah","Di Sekolah","Di Kantor","Di Pasar","Di Rumah Sakit","Di Bandara"]],["Mahir · B2","🔥",["Pola Kata Kerja (Wazan)","Isim Fa’il & Maf’ul","Kaana & Inna","Kalimat Syarat & Relatif"]],["Lanjut · C1","🚀",["Kosakata Berita","Kosakata Akademik","Jamak Taksir","Hikmah & Peribahasa"]]];
 LV.length=0;PL.forEach(p=>LV.push({n:p[0],e:p[1],u:p[2].map(T).filter(Boolean)}));
-const REF=`<details class="ref"><summary>📚 Dasar penyusunan materi</summary><p>Urutan tema mengikuti pola buku ajar Arab untuk penutur asing: salam & perkenalan lebih dulu, lalu kata penunjuk, kata tanya, angka, keluarga & benda sekitar, kemudian sifat, kata kerja, dan percakapan.</p><p><b>Rujukan urutan tema:</b> Al-‘Arabiyyah Bayna Yadayk (Al-Fauzan dkk., Arabic for All), unit pertama bertema salam & perkenalan; Alif Baa (Georgetown University Press), unit 1 memuat Greetings and Introductions; ‘Arabiyyat al-Naas (Younes dkk., Routledge), perkenalan dan angka di unit awal; kajian Kemdikbud/Garuda (2020) yang menilai Al-‘Arabiyyah baina Yadaik memenuhi prinsip seleksi dan gradasi materi.</p><p>Label A1/A2/B1 hanyalah perkiraan berdasarkan CEFR. Kosakata dan kalimat disusun mandiri dan belum ditinjau pakar bahasa Arab.</p></details>`;
+const REF=`<details class="ref"><summary>📚 Dasar penyusunan materi</summary><p>Urutan tema mengikuti pola buku ajar Arab untuk penutur asing: salam & perkenalan lebih dulu, lalu kata penunjuk, kata tanya, angka, keluarga & benda sekitar, kemudian sifat, kata kerja, dan percakapan.</p><p><b>Rujukan urutan tema:</b> Al-‘Arabiyyah Bayna Yadayk (Al-Fauzan dkk., Arabic for All), unit pertama bertema salam & perkenalan; Alif Baa (Georgetown University Press), unit 1 memuat Greetings and Introductions; ‘Arabiyyat al-Naas (Younes dkk., Routledge), perkenalan dan angka di unit awal; kajian Kemdikbud/Garuda (2020) yang menilai Al-‘Arabiyyah baina Yadaik memenuhi prinsip seleksi dan gradasi materi.</p><p>Level B2 dan C1 ditambahkan sebagai fondasi (pola kata kerja, nahwu, kosakata berita dan akademik); level C2 belum ada karena butuh banyak bacaan otentik. Label A1 sampai C1 hanyalah perkiraan berdasarkan CEFR. Kosakata dan kalimat disusun mandiri dan belum ditinjau pakar bahasa Arab.</p></details>`;
 let DP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(document.querySelector('.hero'))home()});
 const U=[];LV.forEach(l=>l.u.forEach(u=>U.push({lv:l.n,t:u[0],e:u[1],tip:u[2],it:u[3].split(';').map(x=>{const p=x.split('|');return{a:p[0],i:p[1],r:p[2]||''}})})));
 // ===== STATE =====
 let S={xp:0,streak:0,last:"",stars:{}};
-try{const s=localStorage.getItem('arabiyyah2');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
-const save=()=>{try{localStorage.setItem('arabiyyah2',JSON.stringify(S))}catch(e){}};
+try{const s=localStorage.getItem('arabiyyah3');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem('arabiyyah3',JSON.stringify(S))}catch(e){}};
 const $=document.getElementById('app'),sh=a=>[...a].sort(()=>Math.random()-.5);
 const tp=(extra='')=>`<div class="top"><span class="logo">عَرَبِيَّة</span><span><span class="pill">🔥 ${S.streak}</span> <span class="pill">⭐ ${S.xp}</span>${DP?'<button class="pill" onclick="DP.prompt()">⬇️ Pasang</button>':''} <button class="pill tg" onclick="tg()" aria-label="Ganti tema">${document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}</button></span></div>`;
 function tg(){const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('arth',n)}catch(e){}document.querySelectorAll('.tg').forEach(b=>b.textContent=n==='dark'?'☀️':'🌙')}
 // ===== HOME =====
 function home(){scrollTo(0,0);
-  const done=Object.keys(S.stars).length,pct=Math.round(done/U.length*100);
+  const done=U.filter(x=>S.stars[x.t]).length,pct=Math.round(done/U.length*100);
   let h=tp()+`<div class="hero"><p class="ar" style="text-align:right">أَهْلًا وَسَهْلًا</p><p><b>Ahlan wa sahlan!</b> Belajar bahasa Arab langkah demi langkah, dari dasar sampai percakapan sehari-hari.</p><div class="bar"><i style="width:${pct}%"></i></div><p style="font-size:12px">${done} dari ${U.length} pelajaran selesai</p></div>`;
   let idx=0;
-  LV.forEach((l,li)=>{h+=`<h2>${l.e} ${l.n}</h2>`;l.u.forEach(()=>{const i=idx++,u=U[i],lock=i>0&&!S.stars[i-1],s=S.stars[i]||0;
+  LV.forEach((l,li)=>{h+=`<h2>${l.e} ${l.n}</h2>`;l.u.forEach(()=>{const i=idx++,u=U[i],lock=i>0&&!S.stars[U[i-1].t],s=S.stars[u.t]||0;
     h+=`<button class="unit" ${lock?'disabled':''} onclick="learn(${i})"><span class="ic" style="background:${G[li]}">${lock?'🔒':u.e}</span><span><b>${i+1}. ${u.t}</b><small>${u.it.length} materi</small></span><span class="st">${s?'⭐'.repeat(s):''}</span></button>`})});
   h+=REF;$.innerHTML=h;
 }
@@ -176,7 +200,7 @@ function mi(j){if(Q.mp===null)return;if(Q.mp===j)Q.md.push(j);else{Q.h--;Q.miss+
  if(Q.md.length===4){Q.queue.shift();Q.done++;Q.ok+=2;return ask()}drawM()}
 function end(win){scrollTo(0,0);
   const s=win?(Q.miss===0?3:Q.miss<=2?2:1):0,xp=win?Q.ok*10+s*5:0;
-  if(win){S.stars[Q.i]=Math.max(S.stars[Q.i]||0,s);S.xp+=xp;
+  if(win){S.stars[U[Q.i].t]=Math.max(S.stars[U[Q.i].t]||0,s);S.xp+=xp;
     const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}save()}
   const nxt=win&&Q.i+1<U.length;
   $.innerHTML=tp()+`<div class="center"><div class="big">${win?'🎉':'💔'}</div><h2 style="font-size:24px;color:var(--tx);text-transform:none">${win?'Pelajaran selesai!':'Nyawa habis'}</h2><p>${win?`${'⭐'.repeat(s)} · +${xp} XP`:'Tenang, ulangi materinya dulu lalu coba lagi.'}</p><br>${nxt?`<button class="btn" onclick="learn(${Q.i+1})">Pelajaran berikutnya →</button><br>`:''}<button class="btn g" onclick="${win?'home()':`learn(${Q.i})`}">${win?'Kembali ke peta':'Pelajari lagi'}</button></div>`;
