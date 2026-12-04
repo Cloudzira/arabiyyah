@@ -78,18 +78,20 @@ body:not(.focus) #app{padding-bottom:104px}
 .stats div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.stats b{display:block;font-size:20px}.stats small{color:var(--mu)}
 .bd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bd .b{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
 .bd .b span{font-size:30px;display:block}.bd .b small{display:block;color:var(--mu)}.bd .lk{background:var(--bg)}
-.seg{display:flex;gap:8px;margin:8px 0 14px}.seg button{flex:1;padding:10px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.seg .on{border-color:var(--pr2);background:var(--bg);color:var(--pr)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.av{font-size:26px;width:48px;height:48px;border-radius:14px;border:2px solid var(--bd);background:var(--card);cursor:pointer}.av.on{border-color:var(--pr2);background:var(--bg)}
 label{display:block}input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin-top:6px}
 .doc h3{margin:18px 0 6px;font-size:16px;color:var(--pr)}.doc p,.doc li{font-size:14px;line-height:1.65;margin:6px 0}.doc ul{padding-left:20px}.doc a{color:var(--pr)}
 h2 small{text-transform:none;letter-spacing:0;font-weight:700}
 /* v6: judul, motivasi, sertifikat, tata letak */
-.logo{font-family:'Playfair Display',Georgia,serif;font-size:22px}
-.greet{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;margin:0}
+.logo{font-size:22px}
+.greet{font-size:28px;font-weight:700;margin:0}
 .top{flex-wrap:wrap;row-gap:8px}
 nav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:560px;border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0}
 .mot{background:linear-gradient(135deg,#f5ecff,#fff3e8);border-color:#e6d6f5}.mot p{margin:8px 0;line-height:1.6}.mar{font-size:26px;text-align:center;color:var(--pr);margin-bottom:4px}
 .lnk{background:none;border:0;color:var(--pr);font-weight:700;font-family:inherit;font-size:14px;cursor:pointer;padding:6px 0}
 .cert{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--bd);box-shadow:0 6px 20px rgba(70,40,110,.15);background:#fffdf8;margin-top:12px}
 .foot{text-align:center;font-size:13px;color:var(--mu);margin:28px 0 4px;line-height:1.7}.foot a{color:var(--pr);text-decoration:none}
+/* v7: font judul (Latin bergaya Kufi, cadangan Poppins) */
+:root{--fh:'Reem Kufi','Poppins',system-ui,sans-serif}
+.logo,.greet,h2,h3,.doc h3{font-family:var(--fh)}
+.logo{font-size:24px;font-weight:700}.greet{font-size:30px;font-weight:700}

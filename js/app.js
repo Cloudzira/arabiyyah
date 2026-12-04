@@ -62,12 +62,12 @@ kuis:()=>{const dn=U.filter(u=>S.stars[u.t]),n=dn.flatMap(u=>u.it).length,wr=Obj
 hadiah:()=>`<h2 style="margin-top:0">Hadiah</h2><div class="card"><b>Level ${lvl()}</b><div class="prog" style="margin:8px 0"><i style="width:${(S.xp%200)/2}%"></i></div><small>${S.xp%200} / 200 XP menuju level ${lvl()+1}</small></div>${chest()}${certList()}<h2>🏅 Lencana (${BD.filter(b=>b.t()).length}/${BD.length})</h2><div class="bd">${BD.map(b=>{const k=b.t();return `<div class="b ${k?'':'lk'}"><span>${k?b.e:'🔒'}</span><b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div>`,
 profil:()=>{const lk=(p,t,d)=>`<button class="unit" onclick="sub('${p}')"><span><b>${t}</b><small>${d}</small></span><span class="st">›</span></button>`;
  return `<h2 style="margin-top:0">Profil & Pengaturan</h2><div class="card"><div style="font-size:46px;text-align:center">${S.av}</div><label><b>Nama panggilan</b><input maxlength="20" value="${esc(S.name)}" placeholder="Nama kamu" onchange="setName(this.value)"></label><label style="display:block;margin-top:12px"><b>Nama pada sertifikat</b><input maxlength="40" value="${esc(S.full)}" placeholder="Nama lengkap" onchange="setFull(this.value)"></label><div class="chips">${AV.map(a=>`<button class="av ${a===S.av?'on':''}" onclick="setAv('${a}')">${a}</button>`).join('')}</div></div>
-<div class="card"><b>Target harian</b><div class="seg">${[10,20,30,50].map(g=>`<button class="${S.goal===g?'on':''}" onclick="setGoal(${g})">${g} XP</button>`).join('')}</div></div>
+<div class="card"><label><b>Target harian (XP)</b><input type="number" inputmode="numeric" min="5" max="1000" step="5" value="${S.goal}" onchange="setGoal(this)"></label><small style="display:block;margin-top:8px">Isi sendiri sesuai kemampuanmu (5–1000 XP per hari). Satu pelajaran biasanya menghasilkan sekitar 60–110 XP.</small></div>
 <h2>Informasi</h2>${lk('tentang','Tentang Arabiyyah','Versi 1.0 dan dasar materi')}${lk('privasi','Kebijakan Privasi','Data apa yang disimpan')}${lk('syarat','Syarat Penggunaan','Aturan memakai aplikasi')}
 <h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><div class="foot">© 2026 <a href="https://kurniapedia.my.id" target="_blank" rel="noopener"><b>Kurniapedia</b></a><br>kurniapedia.my.id · Arabiyyah v1.0</div>`}};
 function setName(v){S.name=v.trim().slice(0,20);save()}
 function setAv(a){S.av=a;save();render()}
-function setGoal(g){S.goal=g;save();render()}
+function setGoal(e){let v=Math.round(Number(e.value));if(!(v>=5))v=e.value===''||!isFinite(v)?20:5;v=Math.min(1000,v);S.goal=v;e.value=v;save()}
 let rc=0;function rst(b){if(!rc){rc=1;b.textContent='⚠️ Ketuk lagi untuk menghapus semua data';setTimeout(()=>{rc=0;if(b.isConnected)b.textContent='🗑️ Hapus semua data'},4000)}else{rc=0;S=D0();save();render()}}
 function mix(m,a){const dn=U.filter(u=>S.stars[u.t]);let its=dn.flatMap(u=>u.it),n=10;
  if(m==='cepat')n=5;if(m==='salah'){its=ALLI.filter(x=>S.wr[x.a])}
@@ -98,12 +98,12 @@ function drawNow(){const c=document.getElementById('cv');if(c)drawCert(c,CERT)}
 function dlCert(){const c=document.getElementById('cv');c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Sertifikat-Arabiyyah-'+CODES[CERT]+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})}
 async function drawCert(c,li){
  const x=c.getContext&&c.getContext('2d');if(!x)return;
- try{await Promise.all(['700 60px "Playfair Display"','600 24px "Plus Jakarta Sans"','400 24px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+ try{await Promise.all(['700 60px "Reem Kufi"','700 60px "Poppins"','600 24px "Plus Jakarta Sans"','400 24px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
  const W=1600,H=1130,L=LV[li],n=L.u.length,m=L.u.reduce((a,u)=>a+u[3].split(';').length,0),av=(L.u.reduce((a,u)=>a+(S.stars[u[0]]||0),0)/n).toFixed(1).replace('.',','),nm=S.full||'Nama Lengkap',code=CODES[li];
  if(S.full&&!S.certs[li]){S.certs[li]=new Date().toISOString().slice(0,10);save()}
  const iso=S.certs[li]||new Date().toISOString().slice(0,10),dt=new Date(iso+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),
  no='ARB-'+code+'-'+iso.replace(/-/g,'')+'-'+[...nm+li].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7).toString(36).toUpperCase().slice(-4).padStart(4,'0'),
- SF='"Playfair Display",Georgia,serif',SS='"Plus Jakarta Sans",system-ui,sans-serif',PL='#4a2a6a',GD='#b8923a',MU='#5c5470';
+ SF='"Reem Kufi","Poppins",sans-serif',SS='"Plus Jakarta Sans",system-ui,sans-serif',PL='#4a2a6a',GD='#b8923a',MU='#5c5470';
  c.width=W;c.height=H;
  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#f6eddc');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle=PL;x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);x.strokeStyle=GD;x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);x.lineWidth=1.5;x.strokeRect(76,76,W-152,H-152);

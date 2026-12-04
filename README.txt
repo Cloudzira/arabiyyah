@@ -11,5 +11,5 @@ Deploy ke Cloudflare Pages:
 1. Workers & Pages > Create > Pages > Upload assets (atau Connect to Git).
 2. Build command: kosong. Output directory: / (root).
 3. Buka lewat HTTPS, lalu pasang ke layar utama.
-Setelah mengubah file, naikkan nama cache di sw.js (arabiyyah-v6 -> v7) agar pengguna menerima versi baru.
+Setelah mengubah file, naikkan nama cache di sw.js (arabiyyah-v7 -> v8) agar pengguna menerima versi baru.
 Materi diubah di js/data.js.
