@@ -1,4 +1,4 @@
-ARABIYYAH - Belajar Bahasa Arab (v1.0, build 8)
+ARABIYYAH - Belajar Bahasa Arab (v1.0, build 9)
 
 STRUKTUR
   index.html            halaman utama
@@ -13,7 +13,7 @@ DEPLOY KE CLOUDFLARE PAGES
 1. Workers & Pages > Create > Pages > Upload assets (atau Connect to Git).
 2. Build command: kosong. Output directory: / (root).
 3. Buka lewat HTTPS, lalu pasang ke layar utama.
-Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v8 -> v9)
+Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v9 -> v10)
 agar pengguna menerima versi baru. Materi diubah di js/data.js.
 
 CATATAN PERUBAHAN BUILD 8
