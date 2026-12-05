@@ -16,7 +16,7 @@ h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;le
 .unit:disabled{opacity:.5;cursor:not-allowed}
 .ic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:24px;flex:none}
 .unit b{display:block}.unit small{color:var(--mu)}.st{margin-left:auto;font-size:16px;white-space:nowrap}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:800 16px inherit;font-family:inherit;background:var(--pr2);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;font-family:inherit;background:var(--pr2);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .btn.g{background:var(--card);color:var(--pr);border:1px solid var(--bd);box-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
 .fc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}
@@ -24,7 +24,7 @@ h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;le
 .tip{background:var(--card);border-left:4px solid var(--gold);border-radius:12px;padding:12px;font-size:14px}
 .spk{background:none;border:0;font-size:18px;cursor:pointer}
 .q{text-align:center;margin:26px 0}.q .ar{font-size:clamp(30px,9vw,54px)}.q .t{font-size:24px;font-weight:800}.q small{color:var(--mu)}
-.opt{display:block;width:100%;margin-bottom:10px;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:600 17px inherit;font-family:inherit;cursor:pointer}
+.opt{display:block;width:100%;margin-bottom:10px;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}
 .opt.ar{font-family:'Amiri',serif;font-size:28px;line-height:1.3}
 .opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
 .fb{position:sticky;bottom:0;margin-top:14px;padding:14px;border-radius:14px}
@@ -95,3 +95,12 @@ nav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:560px;bo
 :root{--fh:'Reem Kufi','Poppins',system-ui,sans-serif}
 .logo,.greet,h2,h3,.doc h3{font-family:var(--fh)}
 .logo{font-size:24px;font-weight:700}.greet{font-size:30px;font-weight:700}
+/* v8: perbaikan font tombol, suara, cadangan, aksesibilitas */
+.fc{position:relative}
+.spk{background:none;border:0;font-size:20px;cursor:pointer;min-width:44px;min-height:44px;line-height:1;border-radius:12px}
+.fc .spk{position:absolute;top:2px;left:2px}
+.q .spk{display:block;margin:4px auto 0}
+.fb .spk{float:left;margin-top:-6px}
+textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;margin-top:6px;resize:vertical}
+:focus-visible{outline:3px solid var(--pr2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
