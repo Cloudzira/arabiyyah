@@ -13,8 +13,12 @@ DEPLOY KE CLOUDFLARE PAGES
 1. Workers & Pages > Create > Pages > Upload assets (atau Connect to Git).
 2. Build command: kosong. Output directory: / (root).
 3. Buka lewat HTTPS, lalu pasang ke layar utama.
-Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v10 -> v11)
+Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v11 -> v12)
 agar pengguna menerima versi baru. Materi diubah di js/data.js.
+
+CATATAN BUILD 10
+- Ikon navigasi SVG bertema; footer Kurniapedia di tab Profil.
+- Pilihan tema Terang / Gelap / Otomatis di Profil (disimpan di localStorage 'arabiyyah-theme').
 
 CATATAN PERUBAHAN BUILD 8
 - Perbaikan CSS: tombol (.btn) dan pilihan jawaban (.opt) sebelumnya tampil 13px

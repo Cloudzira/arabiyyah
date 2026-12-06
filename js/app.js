@@ -53,12 +53,22 @@ hadiah:SV('<rect class="f" x="3.5" y="9" width="17" height="11" rx="2"/><path d=
 profil:SV('<path class="f" d="M4.5 21.2V11c0-3.6 3.2-6.4 7.5-8.8 4.3 2.4 7.5 5.2 7.5 8.8v10.2z"/><circle class="a" cx="12" cy="10.6" r="2.6"/><path d="M7.4 21.2c.4-3.2 2.3-4.9 4.6-4.9s4.2 1.7 4.6 4.9"/>')};
 const MAILI='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>';
 const FOOT=`<footer class="foot"><div>Crafted with <span class="hrt" role="img" aria-label="cinta">♥</span> by <a href="${WEB}" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026</div><div><a class="mail" href="mailto:admin@kurniapedia.my.id">${MAILI}admin@kurniapedia.my.id</a></div></footer>`;
+// ===== TEMA: terang / gelap / otomatis (mengikuti perangkat) =====
+const TK='arabiyyah-theme',mq=matchMedia('(prefers-color-scheme: dark)');
+let TH='auto';try{const t=localStorage.getItem(TK);if(t==='light'||t==='dark')TH=t}catch(e){}
+function applyTheme(){const d=TH==='dark'||(TH==='auto'&&mq.matches);document.documentElement.dataset.theme=d?'dark':'light';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#1b1530':'#7a3f9d'}
+function setTheme(v){TH=v;try{localStorage.setItem(TK,v)}catch(e){}applyTheme();document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+try{mq.addEventListener('change',()=>{if(TH==='auto')applyTheme()})}catch(e){}
+applyTheme();
+const SVI=b=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">${b}</svg>`;
+const THI={light:SVI('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>'),dark:SVI('<path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.7 6.7 0 0 0 10.2 10.2z"/><path class="a" d="M17 3.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" stroke-width="1"/>'),auto:SVI('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 1 0-17z" fill="currentColor" stroke="none"/>')};
+const themeCard=()=>`<div class="card"><b>Tampilan</b><div class="seg" role="group" aria-label="Pilih tema">${[['light','Terang'],['dark','Gelap'],['auto','Otomatis']].map(([v,t])=>`<button data-v="${v}" class="${TH===v?'on':''}" aria-pressed="${TH===v}" onclick="setTheme('${v}')">${THI[v]}<span>${t}</span></button>`).join('')}</div><small style="display:block;margin-top:8px">Otomatis mengikuti pengaturan terang/gelap di perangkatmu.</small></div>`
 let TAB='beranda',SUB=null;
 function nav(t){TAB=t;SUB=null;render()}
 function sub(p){SUB=p;render()}
 function home(){render()}
 function render(){document.body.classList.remove('focus');scrollTo(0,0);
- $.innerHTML=tp()+(SUB?PAGES[SUB]():VIEW[TAB]())+FOOT;
+ $.innerHTML=tp()+(SUB?PAGES[SUB]():VIEW[TAB]());
  if(SUB==='sertifikat')drawNow();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===TAB?'on':''}"${t[0]===TAB?' aria-current="page"':''} onclick="nav('${t[0]}')">${ICO[t[0]]}${t[2]}</button>`).join('')}
 const VIEW={
 beranda:()=>{const n=nextU(),g=S.day.d===today()?S.day.xp:0,pc=Math.min(100,Math.round(g/S.goal*100)),w=wotd();
@@ -82,8 +92,8 @@ hadiah:()=>`<h2 style="margin-top:0">Hadiah</h2><div class="card"><b>Level ${lvl
 profil:()=>{const lk=(p,t,d)=>`<button class="unit" onclick="sub('${p}')"><span><b>${t}</b><small>${d}</small></span><span class="st">›</span></button>`;
  return `<h2 style="margin-top:0">Profil & Pengaturan</h2><div class="card"><div style="font-size:46px;text-align:center">${S.av}</div><label><b>Nama panggilan</b><input maxlength="20" value="${esc(S.name)}" placeholder="Nama kamu" onchange="setName(this.value)"></label><label style="display:block;margin-top:12px"><b>Nama pada sertifikat</b><input maxlength="40" value="${esc(S.full)}" placeholder="Nama lengkap" onchange="setFull(this.value)"></label><div class="chips">${AV.map(a=>`<button class="av ${a===S.av?'on':''}" onclick="setAv('${a}')">${a}</button>`).join('')}</div></div>
 <div class="card"><label><b>Target harian (XP)</b><input type="number" inputmode="numeric" min="5" max="1000" step="5" value="${S.goal}" onchange="setGoal(this)"></label><small style="display:block;margin-top:8px">Isi sendiri sesuai kemampuanmu (5–1000 XP per hari). Satu pelajaran biasanya menghasilkan sekitar 60–110 XP.</small></div>
-<h2>Informasi</h2>${lk('tentang','Tentang Arabiyyah','Versi 1.0 dan dasar materi')}${lk('privasi','Kebijakan Privasi','Data apa yang disimpan')}${lk('syarat','Syarat Penggunaan','Aturan memakai aplikasi')}
-${bkCard()}<h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><p style="text-align:center;font-size:12px;color:var(--mu);margin:18px 0 0">Arabiyyah v1.0</p>`}};
+${themeCard()}<h2>Informasi</h2>${lk('tentang','Tentang Arabiyyah','Versi 1.0 dan dasar materi')}${lk('privasi','Kebijakan Privasi','Data apa yang disimpan')}${lk('syarat','Syarat Penggunaan','Aturan memakai aplikasi')}
+${bkCard()}<h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><p style="text-align:center;font-size:12px;color:var(--mu);margin:18px 0 0">Arabiyyah v1.0</p>${FOOT}`}};
 // ===== CADANGAN: kode teks yang bisa disalin/ditempel; divalidasi ketat saat dipulihkan =====
 const enc=o=>{let t='';for(const c of new TextEncoder().encode(JSON.stringify(o)))t+=String.fromCharCode(c);return 'ARB1.'+btoa(t)};
 const dec=t=>{t=String(t).trim();if(t.indexOf('ARB1.')!==0)throw 0;const r=atob(t.slice(5).replace(/\s/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))))};

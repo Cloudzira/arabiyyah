@@ -119,3 +119,23 @@ nav button.on svg .a{fill:var(--gold);fill-opacity:.55}
 .foot a:hover{text-decoration:underline}
 .foot .mail{display:inline-block;margin-top:2px;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.foot .hrt{animation:bt 1.8s ease-in-out infinite}@keyframes bt{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}}
+
+/* v10: tema gelap + pilihan tema */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--mu);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.seg svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg svg .a{stroke:var(--gold)}
+.seg button.on{border-color:var(--pr2);background:var(--bg);color:var(--pr)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1530;--card:#241d3d;--tx:#efeaf9;--mu:#aaa4c4;--pr:#cfa6f2;--pr2:#a974da;--ok:#6fcf97;--okb:#173526;--no:#f2928a;--nob:#3b1f25;--bd:#3a3158;--gold:#e8b85a}
+html[data-theme=dark]{background:linear-gradient(160deg,#1c1633,#1a1530 50%,#121c2e)}
+[data-theme=dark] .logo{background:linear-gradient(90deg,#cfa6f2,#f19cc0);-webkit-background-clip:text;background-clip:text}
+[data-theme=dark] .hero{box-shadow:0 6px 18px rgba(0,0,0,.4)}
+[data-theme=dark] .unit,[data-theme=dark] .fc,[data-theme=dark] .opt{box-shadow:0 2px 8px rgba(0,0,0,.25)}
+[data-theme=dark] nav{box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+[data-theme=dark] .fb{box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+[data-theme=dark] .mot{background:linear-gradient(135deg,#2a2146,#2e2238);border-color:#43386a}
+[data-theme=dark] .ic{filter:brightness(.88) saturate(.9)}
+[data-theme=dark] .bar{background:rgba(255,255,255,.22)}
+[data-theme=dark] .btn.g{border-color:var(--bd)}
+[data-theme=dark] input,[data-theme=dark] textarea{color-scheme:dark}
+[data-theme=dark] .foot .hrt{color:#f06aa6}
