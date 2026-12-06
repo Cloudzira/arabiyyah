@@ -106,3 +106,16 @@ textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);b
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .greet.ar{font-size:36px;font-weight:700;line-height:1.4}
+
+/* v9: ikon navigasi bertema (kubah, kitab, bintang khatam, hadiah, mihrab) + footer */
+nav button svg{display:block;margin:0 auto 3px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+nav button svg .a{stroke:var(--gold)}
+nav button.on svg{transform:translateY(-1px)}
+nav button.on svg .f{fill:var(--pr2);fill-opacity:.22}
+nav button.on svg .a{fill:var(--gold);fill-opacity:.55}
+.foot{margin:32px 0 4px;padding-top:16px;border-top:1px solid var(--bd)}
+.foot .hrt{color:#c2417a;display:inline-block}
+.foot a{color:var(--pr)}
+.foot a:hover{text-decoration:underline}
+.foot .mail{display:inline-block;margin-top:2px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.foot .hrt{animation:bt 1.8s ease-in-out infinite}@keyframes bt{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}}

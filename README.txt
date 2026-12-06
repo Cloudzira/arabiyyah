@@ -13,7 +13,7 @@ DEPLOY KE CLOUDFLARE PAGES
 1. Workers & Pages > Create > Pages > Upload assets (atau Connect to Git).
 2. Build command: kosong. Output directory: / (root).
 3. Buka lewat HTTPS, lalu pasang ke layar utama.
-Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v9 -> v10)
+Setiap kali mengubah file, naikkan nama cache di sw.js (arabiyyah-v10 -> v11)
 agar pengguna menerima versi baru. Materi diubah di js/data.js.
 
 CATATAN PERUBAHAN BUILD 8

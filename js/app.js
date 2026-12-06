@@ -44,13 +44,22 @@ function wotd(){const w=ALLI.filter(x=>!x.a.includes(' ')),d=new Date();return w
 function chest(){return S.claim!==today()?'<button class="btn g" style="margin:12px 0" onclick="claim()">🎁 Ambil hadiah harian (+20 XP)</button>':'<div class="card" style="text-align:center"><small>Hadiah harian hari ini sudah diambil ✅</small></div>'}
 function claim(){if(S.claim===today())return;addXp(20);S.claim=today();save();render()}
 const TABS=[['beranda','🏠','Beranda'],['belajar','📚','Belajar'],['kuis','🎯','Kuis'],['hadiah','🎁','Hadiah'],['profil','👤','Profil']];
+const SV=b=>`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">${b}</svg>`;
+const ICO={
+beranda:SV('<path class="f" d="M4.5 20v-7.2C4.5 9 8 7.2 12 4.2c4 3 7.5 4.8 7.5 8.6V20z"/><path d="M12 4.2V2.6"/><path class="a" d="M12 1.2l.5 1.1 1.1.4-1.1.4-.5 1.1-.5-1.1-1.1-.4 1.1-.4z" stroke-width="1"/><path d="M2.8 20h18.4"/><path d="M10 20v-3.2a2 2 0 0 1 4 0V20"/>'),
+belajar:SV('<path class="f" d="M12 6.8C9.8 5.1 6.6 4.6 3.2 5.1v13c3.4-.5 6.6 0 8.8 1.7 2.2-1.7 5.4-2.2 8.8-1.7v-13c-3.4-.5-6.6 0-8.8 1.7z"/><path d="M12 6.8v13"/><path class="a" d="M16.2 9.2l.6 1.3 1.4.2-1 1 .3 1.4-1.3-.7-1.3.7.3-1.4-1-1 1.4-.2z" stroke-width="1.1"/>'),
+kuis:SV('<path class="f" d="M12 2.5l2.2 2.9 3.6-.5-.5 3.6 2.9 2.2-2.9 2.2.5 3.6-3.6-.5L12 21.5l-2.2-2.9-3.6.5.5-3.6L3.8 13.3l2.9-2.2-.5-3.6 3.6.5z" transform="translate(0 -.5)"/><circle class="a" cx="12" cy="11.8" r="2.3"/>'),
+hadiah:SV('<rect class="f" x="3.5" y="9" width="17" height="11" rx="2"/><path d="M2.8 9h18.4v-0.1"/><path d="M12 9v11"/><path class="a" d="M12 9C9.5 9 7.6 7.9 7.8 6.2 8 4.6 10.3 4.5 12 9zM12 9c2.5 0 4.4-1.1 4.2-2.8C16 4.6 13.7 4.5 12 9z"/>'),
+profil:SV('<path class="f" d="M4.5 21.2V11c0-3.6 3.2-6.4 7.5-8.8 4.3 2.4 7.5 5.2 7.5 8.8v10.2z"/><circle class="a" cx="12" cy="10.6" r="2.6"/><path d="M7.4 21.2c.4-3.2 2.3-4.9 4.6-4.9s4.2 1.7 4.6 4.9"/>')};
+const MAILI='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>';
+const FOOT=`<footer class="foot"><div>Crafted with <span class="hrt" role="img" aria-label="cinta">♥</span> by <a href="${WEB}" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026</div><div><a class="mail" href="mailto:admin@kurniapedia.my.id">${MAILI}admin@kurniapedia.my.id</a></div></footer>`;
 let TAB='beranda',SUB=null;
 function nav(t){TAB=t;SUB=null;render()}
 function sub(p){SUB=p;render()}
 function home(){render()}
 function render(){document.body.classList.remove('focus');scrollTo(0,0);
- $.innerHTML=tp()+(SUB?PAGES[SUB]():VIEW[TAB]());
- if(SUB==='sertifikat')drawNow();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===TAB?'on':''}"${t[0]===TAB?' aria-current="page"':''} onclick="nav('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join('')}
+ $.innerHTML=tp()+(SUB?PAGES[SUB]():VIEW[TAB]())+FOOT;
+ if(SUB==='sertifikat')drawNow();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===TAB?'on':''}"${t[0]===TAB?' aria-current="page"':''} onclick="nav('${t[0]}')">${ICO[t[0]]}${t[2]}</button>`).join('')}
 const VIEW={
 beranda:()=>{const n=nextU(),g=S.day.d===today()?S.day.xp:0,pc=Math.min(100,Math.round(g/S.goal*100)),w=wotd();
  return `<div class="hero"><div class="greet ar" style="text-align:left" lang="ar">أَهْلًا وَسَهْلًا</div><p><b>Halo, ${esc(S.name||'Sahabat')}! ${S.av}</b><br>Level ${lvl()} · ${S.xp} XP</p><div class="bar"><i style="width:${(S.xp%200)/2}%"></i></div></div>
@@ -74,7 +83,7 @@ profil:()=>{const lk=(p,t,d)=>`<button class="unit" onclick="sub('${p}')"><span>
  return `<h2 style="margin-top:0">Profil & Pengaturan</h2><div class="card"><div style="font-size:46px;text-align:center">${S.av}</div><label><b>Nama panggilan</b><input maxlength="20" value="${esc(S.name)}" placeholder="Nama kamu" onchange="setName(this.value)"></label><label style="display:block;margin-top:12px"><b>Nama pada sertifikat</b><input maxlength="40" value="${esc(S.full)}" placeholder="Nama lengkap" onchange="setFull(this.value)"></label><div class="chips">${AV.map(a=>`<button class="av ${a===S.av?'on':''}" onclick="setAv('${a}')">${a}</button>`).join('')}</div></div>
 <div class="card"><label><b>Target harian (XP)</b><input type="number" inputmode="numeric" min="5" max="1000" step="5" value="${S.goal}" onchange="setGoal(this)"></label><small style="display:block;margin-top:8px">Isi sendiri sesuai kemampuanmu (5–1000 XP per hari). Satu pelajaran biasanya menghasilkan sekitar 60–110 XP.</small></div>
 <h2>Informasi</h2>${lk('tentang','Tentang Arabiyyah','Versi 1.0 dan dasar materi')}${lk('privasi','Kebijakan Privasi','Data apa yang disimpan')}${lk('syarat','Syarat Penggunaan','Aturan memakai aplikasi')}
-${bkCard()}<h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><div class="foot">© 2026 <a href="https://kurniapedia.my.id" target="_blank" rel="noopener"><b>Kurniapedia</b></a><br>kurniapedia.my.id · Arabiyyah v1.0</div>`}};
+${bkCard()}<h2>Data</h2><button class="btn g" onclick="rst(this)">🗑️ Hapus semua data</button><small style="display:block;margin-top:8px">Menghapus nama, progres, XP, dan lencana dari perangkat ini.</small><p style="text-align:center;font-size:12px;color:var(--mu);margin:18px 0 0">Arabiyyah v1.0</p>`}};
 // ===== CADANGAN: kode teks yang bisa disalin/ditempel; divalidasi ketat saat dipulihkan =====
 const enc=o=>{let t='';for(const c of new TextEncoder().encode(JSON.stringify(o)))t+=String.fromCharCode(c);return 'ARB1.'+btoa(t)};
 const dec=t=>{t=String(t).trim();if(t.indexOf('ARB1.')!==0)throw 0;const r=atob(t.slice(5).replace(/\s/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))))};
